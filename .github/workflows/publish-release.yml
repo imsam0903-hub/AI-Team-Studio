@@ -1,0 +1,50 @@
+name: Publish versioned release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build versioned packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p dist
+          test -f extension/manifest.json
+          MANIFEST_VERSION="$(node -p "require('./extension/manifest.json').version")"
+          if [[ "v${MANIFEST_VERSION}" != "${TAG}" ]]; then
+            echo "Tag ${TAG} does not match manifest version ${MANIFEST_VERSION}" >&2
+            exit 1
+          fi
+          zip -qr "dist/AI-Team-Studio-${TAG}-install.zip" extension
+          git archive --format=zip --output="dist/AI-Team-Studio-${TAG}-source.zip" "${GITHUB_SHA}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "${TAG}" \
+            "dist/AI-Team-Studio-${TAG}-install.zip" \
+            "dist/AI-Team-Studio-${TAG}-source.zip" \
+            --title "AI Team Studio ${TAG}" \
+            --generate-notes

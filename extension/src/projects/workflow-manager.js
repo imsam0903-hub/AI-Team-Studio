@@ -123,7 +123,8 @@ export class WorkflowManager {
   }
 
   exportJSON() {
-    return JSON.stringify({ version: '1.1.0', workflows: this.workflows }, null, 2);
+    const version = chrome?.runtime?.getManifest?.()?.version || '1.2.0';
+    return JSON.stringify({ version, workflows: this.workflows }, null, 2);
   }
 
   async importJSON(rawText) {

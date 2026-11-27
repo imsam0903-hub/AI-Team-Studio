@@ -1,0 +1,11 @@
+{
+  "version": "1.2.0",
+  "customSettings": {
+    "applyInstruction": true,
+    "instruction": "",
+    "ollamaModel": "llama3.2",
+    "items": []
+  },
+  "connections": [],
+  "workflows": []
+}

@@ -45,7 +45,7 @@ export class FileManager {
   async exportWorkflowBundle(workflow, results, extraMeta = {}) {
     const bundle = {
       exportedAt: new Date().toISOString(),
-      edition: 'AI Team Studio V1.1.0',
+      edition: `AI Team Studio V${chrome?.runtime?.getManifest?.()?.version || '1.2.0'}`,
       ...extraMeta,
       workflow,
       results

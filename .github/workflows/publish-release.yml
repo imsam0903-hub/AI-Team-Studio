@@ -4,12 +4,18 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing version tag to package and publish (for example v1.1.0)"
+        required: true
+        type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -19,14 +25,16 @@ jobs:
       - name: Check out tagged source
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.tag || github.ref }}
           fetch-depth: 0
 
       - name: Build versioned packages
         shell: bash
         run: |
           set -euo pipefail
-          TAG="${GITHUB_REF_NAME}"
-          mkdir -p dist
+          TAG="${{ inputs.tag || github.ref_name }}"
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          mkdir -p dist/source
           MANIFEST_PATH="$(find . -type f -name manifest.json -not -path './.git/*' -not -path './dist/*' | sort | head -n 1)"
           if [[ -z "${MANIFEST_PATH}" ]]; then
             echo "manifest.json not found" >&2
@@ -45,7 +53,9 @@ jobs:
                  "README*" "CHANGELOG*" "LICENSE" "PRIVACY.md" \
                  "PUBLISH_KO.md" "THIRD_PARTY_NOTICES.md" ".gitignore"
           )
-          git archive --format=zip --output="dist/${GITHUB_REPOSITORY##*/}-${TAG}-source.zip" "${GITHUB_SHA}"
+          git archive --format=tar "${SOURCE_SHA}" | tar -xf - -C dist/source
+          find dist/source -type f -name '*.zip' -delete
+          (cd dist/source && zip -qr "${GITHUB_WORKSPACE}/dist/${GITHUB_REPOSITORY##*/}-${TAG}-source.zip" .)
 
       - name: Publish GitHub Release
         env:
@@ -53,9 +63,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          TAG="${GITHUB_REF_NAME}"
-          gh release create "${TAG}" \
-            "dist/${GITHUB_REPOSITORY##*/}-${TAG}-install.zip" \
-            "dist/${GITHUB_REPOSITORY##*/}-${TAG}-source.zip" \
-            --title "${GITHUB_REPOSITORY##*/} ${TAG}" \
-            --generate-notes
+          TAG="${{ inputs.tag || github.ref_name }}"
+          INSTALL="dist/${GITHUB_REPOSITORY##*/}-${TAG}-install.zip"
+          SOURCE="dist/${GITHUB_REPOSITORY##*/}-${TAG}-source.zip"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${INSTALL}" "${SOURCE}" --clobber
+          else
+            gh release create "${TAG}" "${INSTALL}" "${SOURCE}" \
+              --title "${GITHUB_REPOSITORY##*/} ${TAG}" \
+              --generate-notes
+          fi

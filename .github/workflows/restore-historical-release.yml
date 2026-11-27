@@ -1,0 +1,42 @@
+name: Restore historical release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: restore-historical-release
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create historical tag and dispatch release packaging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="v1.1.0"
+          TARGET_SHA="80b0b92a8bef292e4e6143401da5624ee54b8a0c"
+
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists; nothing to restore."
+            exit 0
+          fi
+
+          if ! gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" >/dev/null 2>&1; then
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/git/refs" \
+              -f ref="refs/tags/${TAG}" \
+              -f sha="${TARGET_SHA}" >/dev/null
+          fi
+
+          gh workflow run publish-release.yml --ref main -f tag="${TAG}"
+          echo "Dispatched package build for ${TAG} at ${TARGET_SHA}."

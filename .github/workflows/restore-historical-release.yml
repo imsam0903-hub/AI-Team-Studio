@@ -18,18 +18,18 @@ jobs:
   restore:
     runs-on: ubuntu-latest
     steps:
-      - name: Create historical tag and dispatch release packaging
+      - name: Create version tag and dispatch release packaging
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          TAG="v1.1.0"
-          TARGET_SHA="80b0b92a8bef292e4e6143401da5624ee54b8a0c"
+          TAG="v1.2.0"
+          TARGET_SHA="26a75c98613daf48590ef051302639199ed4d503"
           REPO="${GITHUB_REPOSITORY}"
 
           if gh release view "${TAG}" --repo "${REPO}" >/dev/null 2>&1; then
-            echo "Release ${TAG} already exists; nothing to restore."
+            echo "Release ${TAG} already exists; nothing to publish."
             exit 0
           fi
 
@@ -40,4 +40,4 @@ jobs:
           fi
 
           gh workflow run publish-release.yml --repo "${REPO}" --ref main -f tag="${TAG}"
-          echo "Dispatched package build for ${TAG} at ${TARGET_SHA}."
+          echo "Dispatched release packaging for ${TAG} at ${TARGET_SHA}."

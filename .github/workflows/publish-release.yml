@@ -25,7 +25,7 @@ jobs:
       - name: Check out tagged source
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - name: Build versioned packages
@@ -71,5 +71,5 @@ jobs:
           else
             gh release create "${TAG}" "${INSTALL}" "${SOURCE}" \
               --title "${GITHUB_REPOSITORY##*/} ${TAG}" \
-              --generate-notes
+              --generate-notes --target main
           fi

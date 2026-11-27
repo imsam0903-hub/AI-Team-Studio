@@ -1,0 +1,221 @@
+{
+  "appName": {
+    "message": "AI Team Studio"
+  },
+  "appDescription": {
+    "message": "Side-panel studio for composing and running multi-AI workflows"
+  },
+  "tabRun": {
+    "message": "Run"
+  },
+  "tabEdit": {
+    "message": "Editor"
+  },
+  "tabProjects": {
+    "message": "Projects"
+  },
+  "subCompare": {
+    "message": "AI Compare"
+  },
+  "subResults": {
+    "message": "Results"
+  },
+  "subLanguage": {
+    "message": "Language"
+  },
+  "subHistory": {
+    "message": "History"
+  },
+  "subConnections": {
+    "message": "AI Links"
+  },
+  "subSettings": {
+    "message": "Settings"
+  },
+  "connectionsTitle": {
+    "message": "AI Connections"
+  },
+  "btnCheckConn": {
+    "message": "Check Status"
+  },
+  "btnAddCustom": {
+    "message": "+ Add"
+  },
+  "languageTitle": {
+    "message": "Language Settings"
+  },
+  "uiLanguageLabel": {
+    "message": "UI & Response Language"
+  },
+  "languageHelp": {
+    "message": "Applies the selected language to both the interface and default AI responses."
+  },
+  "settingsTitle": {
+    "message": "Settings (Custom Preferences)"
+  },
+  "btnSave": {
+    "message": "Save"
+  },
+  "applyCustomLabel": {
+    "message": "Apply personal custom settings on run"
+  },
+  "customInstructionLabel": {
+    "message": "Global Custom Instruction / Persona"
+  },
+  "ollamaModelLabel": {
+    "message": "Default Local Ollama Model"
+  },
+  "customItemsLabel": {
+    "message": "Personal Custom Key-Value Items"
+  },
+  "workflowLabel": {
+    "message": "Workflow"
+  },
+  "btnAdd": {
+    "message": "Add"
+  },
+  "btnClone": {
+    "message": "Clone"
+  },
+  "btnRename": {
+    "message": "Rename"
+  },
+  "btnDelete": {
+    "message": "Delete"
+  },
+  "btnExport": {
+    "message": "Export JSON"
+  },
+  "btnImport": {
+    "message": "Import JSON"
+  },
+  "btnReset": {
+    "message": "Reset"
+  },
+  "stepsTitle": {
+    "message": "Workflow Steps"
+  },
+  "btnAddStep": {
+    "message": "+ Add Step"
+  },
+  "autoModeLabel": {
+    "message": "Auto Mode (with Manual Fallback)"
+  },
+  "btnRun": {
+    "message": "Run Workflow"
+  },
+  "btnStop": {
+    "message": "Stop"
+  },
+  "filesTitle": {
+    "message": "Project Files & Results"
+  },
+  "btnAttach": {
+    "message": "Attach File"
+  },
+  "btnExportBundle": {
+    "message": "Export Bundle"
+  },
+  "outMarkdown": {
+    "message": "Markdown"
+  },
+  "outJsonZip": {
+    "message": "ZIP Code Bundle"
+  },
+  "outSummary": {
+    "message": "Summary"
+  },
+  "stepDescPlaceholder": {
+    "message": "Step description (e.g., Architecture & Design)"
+  },
+  "promptPlaceholder": {
+    "message": "Enter prompt..."
+  },
+  "enterWorkflowName": {
+    "message": "Enter workflow name:"
+  },
+  "tplCompareName": {
+    "message": "AI Comparison"
+  },
+  "tplComparePrompt": {
+    "message": "Answer the topic with key supporting points."
+  },
+  "tplSynthesizePrompt": {
+    "message": "Compare the previous responses and synthesize a final conclusion."
+  },
+  "tplResearchName": {
+    "message": "Research & Verify"
+  },
+  "tplResearchStep1": {
+    "message": "Structure the research plan and key questions."
+  },
+  "tplResearchStep2": {
+    "message": "Verify facts and supporting evidence."
+  },
+  "tplResearchStep3": {
+    "message": "Polish into a clear final report."
+  },
+  "tplDevName": {
+    "message": "Architecture & Review"
+  },
+  "tplDevStep1": {
+    "message": "Design the architecture and module interfaces."
+  },
+  "tplDevStep2": {
+    "message": "Review edge cases and suggest improvements."
+  },
+  "tplContentName": {
+    "message": "Draft & Proofread"
+  },
+  "tplContentStep1": {
+    "message": "Write a draft for the given topic."
+  },
+  "tplContentStep2": {
+    "message": "Proofread for clarity and tone."
+  },
+  "tplTranslateName": {
+    "message": "Translate & Review"
+  },
+  "tplTranslateStep1": {
+    "message": "Translate preserving the original nuance."
+  },
+  "tplTranslateStep2": {
+    "message": "Review for accuracy and natural phrasing."
+  },
+  "tplCustomName": {
+    "message": "Custom Workflow"
+  },
+  "btnRestoreConn": {
+    "message": "Restore Defaults"
+  },
+  "btnAddConn": {
+    "message": "+ Add"
+  },
+  "connModeWeb": {
+    "message": "Web Account"
+  },
+  "connModeLocal": {
+    "message": "Local API (Ollama)"
+  },
+  "connBadgeWeb": {
+    "message": "Web"
+  },
+  "connBadgeLocal": {
+    "message": "Local API"
+  },
+  "connStatusOk": {
+    "message": "Available"
+  },
+  "connStatusCheck": {
+    "message": "Needs Check"
+  },
+  "connStatusOff": {
+    "message": "Off"
+  },
+  "connDeleted": {
+    "message": "Deleted"
+  },
+  "connEmpty": {
+    "message": "No AI connections configured. Add one above or restore defaults."
+  }
+}

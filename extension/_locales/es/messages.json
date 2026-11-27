@@ -1,0 +1,188 @@
+{
+  "appName": {
+    "message": "AI Team Studio"
+  },
+  "appDescription": {
+    "message": "Side-panel studio for composing and running multi-AI workflows"
+  },
+  "tabRun": {
+    "message": "Ejecutar"
+  },
+  "tabEdit": {
+    "message": "Editar"
+  },
+  "tabProjects": {
+    "message": "Proyectos"
+  },
+  "subCompare": {
+    "message": "Comparar IA"
+  },
+  "subResults": {
+    "message": "Resultados"
+  },
+  "subLanguage": {
+    "message": "Idioma"
+  },
+  "subHistory": {
+    "message": "Historial"
+  },
+  "subConnections": {
+    "message": "Conexiones IA"
+  },
+  "subSettings": {
+    "message": "Ajustes"
+  },
+  "connectionsTitle": {
+    "message": "Estado de conexión IA"
+  },
+  "btnCheckConn": {
+    "message": "Comprobar"
+  },
+  "btnAddCustom": {
+    "message": "+ Añadir"
+  },
+  "languageTitle": {
+    "message": "Configuración de idioma"
+  },
+  "uiLanguageLabel": {
+    "message": "Idioma de interfaz y respuesta"
+  },
+  "languageHelp": {
+    "message": "Aplica el idioma seleccionado a la interfaz y a las respuestas de IA."
+  },
+  "settingsTitle": {
+    "message": "Ajustes (Personalizados)"
+  },
+  "btnSave": {
+    "message": "Guardar"
+  },
+  "applyCustomLabel": {
+    "message": "Aplicar ajustes personales al ejecutar"
+  },
+  "customInstructionLabel": {
+    "message": "Instrucción personalizada global"
+  },
+  "ollamaModelLabel": {
+    "message": "Modelo Ollama local predeterminado"
+  },
+  "customItemsLabel": {
+    "message": "Elementos personalizados"
+  },
+  "workflowLabel": {
+    "message": "Flujo de trabajo"
+  },
+  "btnAdd": {
+    "message": "Añadir"
+  },
+  "btnClone": {
+    "message": "Clonar"
+  },
+  "btnRename": {
+    "message": "Renombrar"
+  },
+  "btnDelete": {
+    "message": "Eliminar"
+  },
+  "btnExport": {
+    "message": "Exportar JSON"
+  },
+  "btnImport": {
+    "message": "Importar JSON"
+  },
+  "btnReset": {
+    "message": "Restablecer"
+  },
+  "stepsTitle": {
+    "message": "Pasos del flujo"
+  },
+  "btnAddStep": {
+    "message": "+ Añadir paso"
+  },
+  "autoModeLabel": {
+    "message": "Modo automático (con respaldo manual)"
+  },
+  "btnRun": {
+    "message": "Ejecutar"
+  },
+  "btnStop": {
+    "message": "Detener"
+  },
+  "filesTitle": {
+    "message": "Archivos y resultados"
+  },
+  "btnAttach": {
+    "message": "Adjuntar"
+  },
+  "btnExportBundle": {
+    "message": "Exportar paquete"
+  },
+  "outMarkdown": {
+    "message": "Markdown"
+  },
+  "outJsonZip": {
+    "message": "Paquete ZIP"
+  },
+  "outSummary": {
+    "message": "Resumen"
+  },
+  "stepDescPlaceholder": {
+    "message": "Descripción del paso"
+  },
+  "promptPlaceholder": {
+    "message": "Escribe el prompt..."
+  },
+  "enterWorkflowName": {
+    "message": "Nombre del flujo:"
+  },
+  "tplCompareName": {
+    "message": "AI Comparison"
+  },
+  "tplComparePrompt": {
+    "message": "Answer the topic with key supporting points."
+  },
+  "tplSynthesizePrompt": {
+    "message": "Compare the previous responses and synthesize a final conclusion."
+  },
+  "tplResearchName": {
+    "message": "Research & Verify"
+  },
+  "tplResearchStep1": {
+    "message": "Structure the research plan and key questions."
+  },
+  "tplResearchStep2": {
+    "message": "Verify facts and supporting evidence."
+  },
+  "tplResearchStep3": {
+    "message": "Polish into a clear final report."
+  },
+  "tplDevName": {
+    "message": "Architecture & Review"
+  },
+  "tplDevStep1": {
+    "message": "Design the architecture and module interfaces."
+  },
+  "tplDevStep2": {
+    "message": "Review edge cases and suggest improvements."
+  },
+  "tplContentName": {
+    "message": "Draft & Proofread"
+  },
+  "tplContentStep1": {
+    "message": "Write a draft for the given topic."
+  },
+  "tplContentStep2": {
+    "message": "Proofread for clarity and tone."
+  },
+  "tplTranslateName": {
+    "message": "Translate & Review"
+  },
+  "tplTranslateStep1": {
+    "message": "Translate preserving the original nuance."
+  },
+  "tplTranslateStep2": {
+    "message": "Review for accuracy and natural phrasing."
+  },
+  "tplCustomName": {
+    "message": "Custom Workflow"
+  }
+}

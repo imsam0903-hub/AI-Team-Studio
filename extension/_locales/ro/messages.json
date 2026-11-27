@@ -1,0 +1,188 @@
+{
+  "appName": {
+    "message": "AI Team Studio"
+  },
+  "appDescription": {
+    "message": "Side-panel studio for composing and running multi-AI workflows"
+  },
+  "tabRun": {
+    "message": "Rulează"
+  },
+  "tabEdit": {
+    "message": "Editează"
+  },
+  "tabProjects": {
+    "message": "Proiecte"
+  },
+  "subCompare": {
+    "message": "Compară AI"
+  },
+  "subResults": {
+    "message": "Rezultate"
+  },
+  "subLanguage": {
+    "message": "Limbă"
+  },
+  "subHistory": {
+    "message": "Istoric"
+  },
+  "subConnections": {
+    "message": "Conexiuni AI"
+  },
+  "subSettings": {
+    "message": "Setări"
+  },
+  "connectionsTitle": {
+    "message": "Conexiuni AI"
+  },
+  "btnCheckConn": {
+    "message": "Verifică"
+  },
+  "btnAddCustom": {
+    "message": "+ Adaugă"
+  },
+  "languageTitle": {
+    "message": "Setări de limbă"
+  },
+  "uiLanguageLabel": {
+    "message": "Limba interfeței și AI"
+  },
+  "languageHelp": {
+    "message": "Aplică limba selectată atât interfeței, cât și răspunsurilor AI."
+  },
+  "settingsTitle": {
+    "message": "Setări (Personalizate)"
+  },
+  "btnSave": {
+    "message": "Salvează"
+  },
+  "applyCustomLabel": {
+    "message": "Aplică setările personale la rulare"
+  },
+  "customInstructionLabel": {
+    "message": "Instrucțiune personalizată globală"
+  },
+  "ollamaModelLabel": {
+    "message": "Model Ollama local implicit"
+  },
+  "customItemsLabel": {
+    "message": "Elemente personalizate"
+  },
+  "workflowLabel": {
+    "message": "Flux de lucru"
+  },
+  "btnAdd": {
+    "message": "Adaugă"
+  },
+  "btnClone": {
+    "message": "Clonează"
+  },
+  "btnRename": {
+    "message": "Redenumește"
+  },
+  "btnDelete": {
+    "message": "Șterge"
+  },
+  "btnExport": {
+    "message": "Exportă JSON"
+  },
+  "btnImport": {
+    "message": "Importă JSON"
+  },
+  "btnReset": {
+    "message": "Resetează"
+  },
+  "stepsTitle": {
+    "message": "Pași flux"
+  },
+  "btnAddStep": {
+    "message": "+ Adaugă pas"
+  },
+  "autoModeLabel": {
+    "message": "Mod automat (cu rezervă manuală)"
+  },
+  "btnRun": {
+    "message": "Rulează"
+  },
+  "btnStop": {
+    "message": "Oprește"
+  },
+  "filesTitle": {
+    "message": "Fișiere și rezultate"
+  },
+  "btnAttach": {
+    "message": "Atașează"
+  },
+  "btnExportBundle": {
+    "message": "Exportă pachet"
+  },
+  "outMarkdown": {
+    "message": "Markdown"
+  },
+  "outJsonZip": {
+    "message": "Pachet ZIP"
+  },
+  "outSummary": {
+    "message": "Rezumat"
+  },
+  "stepDescPlaceholder": {
+    "message": "Descrierea pasului"
+  },
+  "promptPlaceholder": {
+    "message": "Introdu promptul..."
+  },
+  "enterWorkflowName": {
+    "message": "Numele fluxului:"
+  },
+  "tplCompareName": {
+    "message": "AI Comparison"
+  },
+  "tplComparePrompt": {
+    "message": "Answer the topic with key supporting points."
+  },
+  "tplSynthesizePrompt": {
+    "message": "Compare the previous responses and synthesize a final conclusion."
+  },
+  "tplResearchName": {
+    "message": "Research & Verify"
+  },
+  "tplResearchStep1": {
+    "message": "Structure the research plan and key questions."
+  },
+  "tplResearchStep2": {
+    "message": "Verify facts and supporting evidence."
+  },
+  "tplResearchStep3": {
+    "message": "Polish into a clear final report."
+  },
+  "tplDevName": {
+    "message": "Architecture & Review"
+  },
+  "tplDevStep1": {
+    "message": "Design the architecture and module interfaces."
+  },
+  "tplDevStep2": {
+    "message": "Review edge cases and suggest improvements."
+  },
+  "tplContentName": {
+    "message": "Draft & Proofread"
+  },
+  "tplContentStep1": {
+    "message": "Write a draft for the given topic."
+  },
+  "tplContentStep2": {
+    "message": "Proofread for clarity and tone."
+  },
+  "tplTranslateName": {
+    "message": "Translate & Review"
+  },
+  "tplTranslateStep1": {
+    "message": "Translate preserving the original nuance."
+  },
+  "tplTranslateStep2": {
+    "message": "Review for accuracy and natural phrasing."
+  },
+  "tplCustomName": {
+    "message": "Custom Workflow"
+  }
+}

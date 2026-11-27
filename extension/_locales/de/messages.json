@@ -1,0 +1,188 @@
+{
+  "appName": {
+    "message": "AI Team Studio"
+  },
+  "appDescription": {
+    "message": "Side-panel studio for composing and running multi-AI workflows"
+  },
+  "tabRun": {
+    "message": "Ausführen"
+  },
+  "tabEdit": {
+    "message": "Bearbeiten"
+  },
+  "tabProjects": {
+    "message": "Projekte"
+  },
+  "subCompare": {
+    "message": "KI-Vergleich"
+  },
+  "subResults": {
+    "message": "Ergebnisse"
+  },
+  "subLanguage": {
+    "message": "Sprache"
+  },
+  "subHistory": {
+    "message": "Verlauf"
+  },
+  "subConnections": {
+    "message": "KI-Links"
+  },
+  "subSettings": {
+    "message": "Einstellungen"
+  },
+  "connectionsTitle": {
+    "message": "KI-Verbindungen"
+  },
+  "btnCheckConn": {
+    "message": "Status prüfen"
+  },
+  "btnAddCustom": {
+    "message": "+ Hinzufügen"
+  },
+  "languageTitle": {
+    "message": "Spracheinstellungen"
+  },
+  "uiLanguageLabel": {
+    "message": "UI- & Antwortsprache"
+  },
+  "languageHelp": {
+    "message": "Wendet die gewählte Sprache auf Oberfläche und KI-Antworten an."
+  },
+  "settingsTitle": {
+    "message": "Einstellungen (Benutzerdefiniert)"
+  },
+  "btnSave": {
+    "message": "Speichern"
+  },
+  "applyCustomLabel": {
+    "message": "Eigene Einstellungen beim Start anwenden"
+  },
+  "customInstructionLabel": {
+    "message": "Globale benutzerdefinierte Anweisung"
+  },
+  "ollamaModelLabel": {
+    "message": "Standard-Ollama-Modell (lokal)"
+  },
+  "customItemsLabel": {
+    "message": "Eigene Schlüssel-Wert-Einträge"
+  },
+  "workflowLabel": {
+    "message": "Workflow"
+  },
+  "btnAdd": {
+    "message": "Hinzufügen"
+  },
+  "btnClone": {
+    "message": "Klonen"
+  },
+  "btnRename": {
+    "message": "Umbenennen"
+  },
+  "btnDelete": {
+    "message": "Löschen"
+  },
+  "btnExport": {
+    "message": "JSON exportieren"
+  },
+  "btnImport": {
+    "message": "JSON importieren"
+  },
+  "btnReset": {
+    "message": "Zurücksetzen"
+  },
+  "stepsTitle": {
+    "message": "Workflow-Schritte"
+  },
+  "btnAddStep": {
+    "message": "+ Schritt hinzufügen"
+  },
+  "autoModeLabel": {
+    "message": "Automatikmodus (mit manuellem Fallback)"
+  },
+  "btnRun": {
+    "message": "Starten"
+  },
+  "btnStop": {
+    "message": "Stopp"
+  },
+  "filesTitle": {
+    "message": "Dateien & Ergebnisse"
+  },
+  "btnAttach": {
+    "message": "Datei anhängen"
+  },
+  "btnExportBundle": {
+    "message": "Paket exportieren"
+  },
+  "outMarkdown": {
+    "message": "Markdown"
+  },
+  "outJsonZip": {
+    "message": "ZIP-Paket"
+  },
+  "outSummary": {
+    "message": "Zusammenfassung"
+  },
+  "stepDescPlaceholder": {
+    "message": "Schrittbeschreibung"
+  },
+  "promptPlaceholder": {
+    "message": "Prompt eingeben..."
+  },
+  "enterWorkflowName": {
+    "message": "Workflow-Name:"
+  },
+  "tplCompareName": {
+    "message": "AI Comparison"
+  },
+  "tplComparePrompt": {
+    "message": "Answer the topic with key supporting points."
+  },
+  "tplSynthesizePrompt": {
+    "message": "Compare the previous responses and synthesize a final conclusion."
+  },
+  "tplResearchName": {
+    "message": "Research & Verify"
+  },
+  "tplResearchStep1": {
+    "message": "Structure the research plan and key questions."
+  },
+  "tplResearchStep2": {
+    "message": "Verify facts and supporting evidence."
+  },
+  "tplResearchStep3": {
+    "message": "Polish into a clear final report."
+  },
+  "tplDevName": {
+    "message": "Architecture & Review"
+  },
+  "tplDevStep1": {
+    "message": "Design the architecture and module interfaces."
+  },
+  "tplDevStep2": {
+    "message": "Review edge cases and suggest improvements."
+  },
+  "tplContentName": {
+    "message": "Draft & Proofread"
+  },
+  "tplContentStep1": {
+    "message": "Write a draft for the given topic."
+  },
+  "tplContentStep2": {
+    "message": "Proofread for clarity and tone."
+  },
+  "tplTranslateName": {
+    "message": "Translate & Review"
+  },
+  "tplTranslateStep1": {
+    "message": "Translate preserving the original nuance."
+  },
+  "tplTranslateStep2": {
+    "message": "Review for accuracy and natural phrasing."
+  },
+  "tplCustomName": {
+    "message": "Custom Workflow"
+  }
+}

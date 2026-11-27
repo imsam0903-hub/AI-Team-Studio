@@ -1,0 +1,188 @@
+{
+  "appName": {
+    "message": "AI Team Studio"
+  },
+  "appDescription": {
+    "message": "Side-panel studio for composing and running multi-AI workflows"
+  },
+  "tabRun": {
+    "message": "Chạy"
+  },
+  "tabEdit": {
+    "message": "Chỉnh sửa"
+  },
+  "tabProjects": {
+    "message": "Dự án"
+  },
+  "subCompare": {
+    "message": "So sánh AI"
+  },
+  "subResults": {
+    "message": "Kết quả"
+  },
+  "subLanguage": {
+    "message": "Ngôn ngữ"
+  },
+  "subHistory": {
+    "message": "Lịch sử"
+  },
+  "subConnections": {
+    "message": "Kết nối AI"
+  },
+  "subSettings": {
+    "message": "Cài đặt"
+  },
+  "connectionsTitle": {
+    "message": "Kết nối AI"
+  },
+  "btnCheckConn": {
+    "message": "Kiểm tra"
+  },
+  "btnAddCustom": {
+    "message": "+ Thêm"
+  },
+  "languageTitle": {
+    "message": "Cài đặt ngôn ngữ"
+  },
+  "uiLanguageLabel": {
+    "message": "Ngôn ngữ giao diện & AI"
+  },
+  "languageHelp": {
+    "message": "Áp dụng ngôn ngữ đã chọn cho giao diện và câu trả lời AI."
+  },
+  "settingsTitle": {
+    "message": "Cài đặt (Tùy chỉnh cá nhân)"
+  },
+  "btnSave": {
+    "message": "Lưu"
+  },
+  "applyCustomLabel": {
+    "message": "Áp dụng cài đặt cá nhân khi chạy"
+  },
+  "customInstructionLabel": {
+    "message": "Hướng dẫn tùy chỉnh chung"
+  },
+  "ollamaModelLabel": {
+    "message": "Mô hình Ollama cục bộ mặc định"
+  },
+  "customItemsLabel": {
+    "message": "Mục tùy chỉnh cá nhân"
+  },
+  "workflowLabel": {
+    "message": "Quy trình"
+  },
+  "btnAdd": {
+    "message": "Thêm"
+  },
+  "btnClone": {
+    "message": "Nhân bản"
+  },
+  "btnRename": {
+    "message": "Đổi tên"
+  },
+  "btnDelete": {
+    "message": "Xóa"
+  },
+  "btnExport": {
+    "message": "Xuất JSON"
+  },
+  "btnImport": {
+    "message": "Nhập JSON"
+  },
+  "btnReset": {
+    "message": "Đặt lại"
+  },
+  "stepsTitle": {
+    "message": "Các bước quy trình"
+  },
+  "btnAddStep": {
+    "message": "+ Thêm bước"
+  },
+  "autoModeLabel": {
+    "message": "Chế độ tự động (kèm dự phòng thủ công)"
+  },
+  "btnRun": {
+    "message": "Chạy"
+  },
+  "btnStop": {
+    "message": "Dừng"
+  },
+  "filesTitle": {
+    "message": "Tệp & Kết quả"
+  },
+  "btnAttach": {
+    "message": "Đính kèm"
+  },
+  "btnExportBundle": {
+    "message": "Xuất gói"
+  },
+  "outMarkdown": {
+    "message": "Markdown"
+  },
+  "outJsonZip": {
+    "message": "Gói ZIP"
+  },
+  "outSummary": {
+    "message": "Tóm tắt"
+  },
+  "stepDescPlaceholder": {
+    "message": "Mô tả bước"
+  },
+  "promptPlaceholder": {
+    "message": "Nhập prompt..."
+  },
+  "enterWorkflowName": {
+    "message": "Nhập tên quy trình:"
+  },
+  "tplCompareName": {
+    "message": "AI Comparison"
+  },
+  "tplComparePrompt": {
+    "message": "Answer the topic with key supporting points."
+  },
+  "tplSynthesizePrompt": {
+    "message": "Compare the previous responses and synthesize a final conclusion."
+  },
+  "tplResearchName": {
+    "message": "Research & Verify"
+  },
+  "tplResearchStep1": {
+    "message": "Structure the research plan and key questions."
+  },
+  "tplResearchStep2": {
+    "message": "Verify facts and supporting evidence."
+  },
+  "tplResearchStep3": {
+    "message": "Polish into a clear final report."
+  },
+  "tplDevName": {
+    "message": "Architecture & Review"
+  },
+  "tplDevStep1": {
+    "message": "Design the architecture and module interfaces."
+  },
+  "tplDevStep2": {
+    "message": "Review edge cases and suggest improvements."
+  },
+  "tplContentName": {
+    "message": "Draft & Proofread"
+  },
+  "tplContentStep1": {
+    "message": "Write a draft for the given topic."
+  },
+  "tplContentStep2": {
+    "message": "Proofread for clarity and tone."
+  },
+  "tplTranslateName": {
+    "message": "Translate & Review"
+  },
+  "tplTranslateStep1": {
+    "message": "Translate preserving the original nuance."
+  },
+  "tplTranslateStep2": {
+    "message": "Review for accuracy and natural phrasing."
+  },
+  "tplCustomName": {
+    "message": "Custom Workflow"
+  }
+}

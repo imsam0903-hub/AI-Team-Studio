@@ -1,0 +1,188 @@
+{
+  "appName": {
+    "message": "AI Team Studio"
+  },
+  "appDescription": {
+    "message": "Side-panel studio for composing and running multi-AI workflows"
+  },
+  "tabRun": {
+    "message": "実行"
+  },
+  "tabEdit": {
+    "message": "編集"
+  },
+  "tabProjects": {
+    "message": "プロジェクト"
+  },
+  "subCompare": {
+    "message": "AI比較"
+  },
+  "subResults": {
+    "message": "成果物"
+  },
+  "subLanguage": {
+    "message": "言語設定"
+  },
+  "subHistory": {
+    "message": "作業履歴"
+  },
+  "subConnections": {
+    "message": "AI接続"
+  },
+  "subSettings": {
+    "message": "環境設定"
+  },
+  "connectionsTitle": {
+    "message": "AI接続状態"
+  },
+  "btnCheckConn": {
+    "message": "状態確認"
+  },
+  "btnAddCustom": {
+    "message": "+ 追加"
+  },
+  "languageTitle": {
+    "message": "言語設定"
+  },
+  "uiLanguageLabel": {
+    "message": "UI・応答言語"
+  },
+  "languageHelp": {
+    "message": "選択した言語が画面とAIの標準応答言語に適用されます。"
+  },
+  "settingsTitle": {
+    "message": "環境設定（カスタム）"
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "applyCustomLabel": {
+    "message": "実行時にカスタム設定を自動適用"
+  },
+  "customInstructionLabel": {
+    "message": "共通カスタム指示 / ペルソナ"
+  },
+  "ollamaModelLabel": {
+    "message": "ローカルOllama標準モデル"
+  },
+  "customItemsLabel": {
+    "message": "カスタム設定項目"
+  },
+  "workflowLabel": {
+    "message": "ワークフロー"
+  },
+  "btnAdd": {
+    "message": "追加"
+  },
+  "btnClone": {
+    "message": "複製"
+  },
+  "btnRename": {
+    "message": "名前変更"
+  },
+  "btnDelete": {
+    "message": "削除"
+  },
+  "btnExport": {
+    "message": "JSON書出"
+  },
+  "btnImport": {
+    "message": "JSON読込"
+  },
+  "btnReset": {
+    "message": "初期化"
+  },
+  "stepsTitle": {
+    "message": "ワークフロー手順"
+  },
+  "btnAddStep": {
+    "message": "+ 手順追加"
+  },
+  "autoModeLabel": {
+    "message": "自動モード（失敗時は手動切替）"
+  },
+  "btnRun": {
+    "message": "実行"
+  },
+  "btnStop": {
+    "message": "停止"
+  },
+  "filesTitle": {
+    "message": "成果物・ファイル"
+  },
+  "btnAttach": {
+    "message": "ファイル添付"
+  },
+  "btnExportBundle": {
+    "message": "バンドル書出"
+  },
+  "outMarkdown": {
+    "message": "標準Markdown"
+  },
+  "outJsonZip": {
+    "message": "ZIPコードバンドル"
+  },
+  "outSummary": {
+    "message": "要約"
+  },
+  "stepDescPlaceholder": {
+    "message": "手順の説明（例：要件定義と構成設計）"
+  },
+  "promptPlaceholder": {
+    "message": "プロンプトを入力..."
+  },
+  "enterWorkflowName": {
+    "message": "ワークフロー名を入力:"
+  },
+  "tplCompareName": {
+    "message": "AI Comparison"
+  },
+  "tplComparePrompt": {
+    "message": "Answer the topic with key supporting points."
+  },
+  "tplSynthesizePrompt": {
+    "message": "Compare the previous responses and synthesize a final conclusion."
+  },
+  "tplResearchName": {
+    "message": "Research & Verify"
+  },
+  "tplResearchStep1": {
+    "message": "Structure the research plan and key questions."
+  },
+  "tplResearchStep2": {
+    "message": "Verify facts and supporting evidence."
+  },
+  "tplResearchStep3": {
+    "message": "Polish into a clear final report."
+  },
+  "tplDevName": {
+    "message": "Architecture & Review"
+  },
+  "tplDevStep1": {
+    "message": "Design the architecture and module interfaces."
+  },
+  "tplDevStep2": {
+    "message": "Review edge cases and suggest improvements."
+  },
+  "tplContentName": {
+    "message": "Draft & Proofread"
+  },
+  "tplContentStep1": {
+    "message": "Write a draft for the given topic."
+  },
+  "tplContentStep2": {
+    "message": "Proofread for clarity and tone."
+  },
+  "tplTranslateName": {
+    "message": "Translate & Review"
+  },
+  "tplTranslateStep1": {
+    "message": "Translate preserving the original nuance."
+  },
+  "tplTranslateStep2": {
+    "message": "Review for accuracy and natural phrasing."
+  },
+  "tplCustomName": {
+    "message": "Custom Workflow"
+  }
+}

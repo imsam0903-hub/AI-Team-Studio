@@ -1,0 +1,76 @@
+{
+  "defaultLocale": "ko",
+  "autoDetect": true,
+  "locales": [
+    {
+      "code": "ko",
+      "chromeDir": "ko",
+      "nativeName": "한국어",
+      "aiLanguageName": "Korean",
+      "enabled": true
+    },
+    {
+      "code": "en",
+      "chromeDir": "en",
+      "nativeName": "English",
+      "aiLanguageName": "English",
+      "enabled": true
+    },
+    {
+      "code": "ja",
+      "chromeDir": "ja",
+      "nativeName": "日本語",
+      "aiLanguageName": "Japanese",
+      "enabled": true
+    },
+    {
+      "code": "zh-CN",
+      "chromeDir": "zh_CN",
+      "nativeName": "简体中文",
+      "aiLanguageName": "Simplified Chinese",
+      "enabled": true
+    },
+    {
+      "code": "es",
+      "chromeDir": "es",
+      "nativeName": "Español",
+      "aiLanguageName": "Spanish",
+      "enabled": true
+    },
+    {
+      "code": "fr",
+      "chromeDir": "fr",
+      "nativeName": "Français",
+      "aiLanguageName": "French",
+      "enabled": true
+    },
+    {
+      "code": "de",
+      "chromeDir": "de",
+      "nativeName": "Deutsch",
+      "aiLanguageName": "German",
+      "enabled": true
+    },
+    {
+      "code": "pt-BR",
+      "chromeDir": "pt_BR",
+      "nativeName": "Português",
+      "aiLanguageName": "Brazilian Portuguese",
+      "enabled": true
+    },
+    {
+      "code": "ro",
+      "chromeDir": "ro",
+      "nativeName": "Română",
+      "aiLanguageName": "Romanian",
+      "enabled": true
+    },
+    {
+      "code": "vi",
+      "chromeDir": "vi",
+      "nativeName": "Tiếng Việt",
+      "aiLanguageName": "Vietnamese",
+      "enabled": true
+    }
+  ]
+}

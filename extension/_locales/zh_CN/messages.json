@@ -1,0 +1,188 @@
+{
+  "appName": {
+    "message": "AI Team Studio"
+  },
+  "appDescription": {
+    "message": "Side-panel studio for composing and running multi-AI workflows"
+  },
+  "tabRun": {
+    "message": "运行"
+  },
+  "tabEdit": {
+    "message": "编辑"
+  },
+  "tabProjects": {
+    "message": "项目"
+  },
+  "subCompare": {
+    "message": "AI对比"
+  },
+  "subResults": {
+    "message": "结果"
+  },
+  "subLanguage": {
+    "message": "语言设置"
+  },
+  "subHistory": {
+    "message": "历史记录"
+  },
+  "subConnections": {
+    "message": "AI连接"
+  },
+  "subSettings": {
+    "message": "设置"
+  },
+  "connectionsTitle": {
+    "message": "AI连接状态"
+  },
+  "btnCheckConn": {
+    "message": "检查状态"
+  },
+  "btnAddCustom": {
+    "message": "+ 添加"
+  },
+  "languageTitle": {
+    "message": "语言设置"
+  },
+  "uiLanguageLabel": {
+    "message": "界面与回复语言"
+  },
+  "languageHelp": {
+    "message": "所选语言将同时应用于界面和默认AI回复。"
+  },
+  "settingsTitle": {
+    "message": "设置（个人自定义）"
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "applyCustomLabel": {
+    "message": "运行时自动应用个人设置"
+  },
+  "customInstructionLabel": {
+    "message": "全局自定义指令 / 角色"
+  },
+  "ollamaModelLabel": {
+    "message": "本地 Ollama 默认模型"
+  },
+  "customItemsLabel": {
+    "message": "自定义键值项"
+  },
+  "workflowLabel": {
+    "message": "工作流"
+  },
+  "btnAdd": {
+    "message": "添加"
+  },
+  "btnClone": {
+    "message": "复制"
+  },
+  "btnRename": {
+    "message": "重命名"
+  },
+  "btnDelete": {
+    "message": "删除"
+  },
+  "btnExport": {
+    "message": "导出JSON"
+  },
+  "btnImport": {
+    "message": "导入JSON"
+  },
+  "btnReset": {
+    "message": "重置"
+  },
+  "stepsTitle": {
+    "message": "工作流步骤"
+  },
+  "btnAddStep": {
+    "message": "+ 添加步骤"
+  },
+  "autoModeLabel": {
+    "message": "自动模式（失败时切换手动）"
+  },
+  "btnRun": {
+    "message": "运行"
+  },
+  "btnStop": {
+    "message": "停止"
+  },
+  "filesTitle": {
+    "message": "结果与项目文件"
+  },
+  "btnAttach": {
+    "message": "添加文件"
+  },
+  "btnExportBundle": {
+    "message": "导出包"
+  },
+  "outMarkdown": {
+    "message": "标准 Markdown"
+  },
+  "outJsonZip": {
+    "message": "ZIP 代码包"
+  },
+  "outSummary": {
+    "message": "摘要"
+  },
+  "stepDescPlaceholder": {
+    "message": "步骤说明（例如：需求与架构设计）"
+  },
+  "promptPlaceholder": {
+    "message": "输入提示词..."
+  },
+  "enterWorkflowName": {
+    "message": "输入工作流名称:"
+  },
+  "tplCompareName": {
+    "message": "AI Comparison"
+  },
+  "tplComparePrompt": {
+    "message": "Answer the topic with key supporting points."
+  },
+  "tplSynthesizePrompt": {
+    "message": "Compare the previous responses and synthesize a final conclusion."
+  },
+  "tplResearchName": {
+    "message": "Research & Verify"
+  },
+  "tplResearchStep1": {
+    "message": "Structure the research plan and key questions."
+  },
+  "tplResearchStep2": {
+    "message": "Verify facts and supporting evidence."
+  },
+  "tplResearchStep3": {
+    "message": "Polish into a clear final report."
+  },
+  "tplDevName": {
+    "message": "Architecture & Review"
+  },
+  "tplDevStep1": {
+    "message": "Design the architecture and module interfaces."
+  },
+  "tplDevStep2": {
+    "message": "Review edge cases and suggest improvements."
+  },
+  "tplContentName": {
+    "message": "Draft & Proofread"
+  },
+  "tplContentStep1": {
+    "message": "Write a draft for the given topic."
+  },
+  "tplContentStep2": {
+    "message": "Proofread for clarity and tone."
+  },
+  "tplTranslateName": {
+    "message": "Translate & Review"
+  },
+  "tplTranslateStep1": {
+    "message": "Translate preserving the original nuance."
+  },
+  "tplTranslateStep2": {
+    "message": "Review for accuracy and natural phrasing."
+  },
+  "tplCustomName": {
+    "message": "Custom Workflow"
+  }
+}

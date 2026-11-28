@@ -68,22 +68,24 @@
 
       <h2>1. Data Collection &amp; Local Storage</h2>
       <ul>
-        <li><strong>No Developer Servers:</strong> AI Team Studio does not operate backend servers to collect, store, or analyze your personal data, browsing history, or prompts.</li>
-        <li><strong>Browser-Only Storage:</strong> Your workflows, projects, language preferences, and run history are stored locally in your browser via <code>chrome.storage</code> and IndexedDB.</li>
+        <li><strong>No Developer Servers:</strong> AI Team Studio does not operate backend servers to collect, store, or analyze your personal data, browsing history, prompts, or API keys.</li>
+        <li><strong>Browser-Only Storage:</strong> Your workflows, projects, language preferences, optional user-entered API keys, and run history are stored locally in your browser via <code>chrome.storage</code> and IndexedDB.</li>
       </ul>
 
       <h2>2. Third-Party AI Services &amp; Host Permissions</h2>
       <p>
         To connect with supported AI tools, the extension requests host access only for:
-        <code>https://chatgpt.com/*</code>, <code>https://gemini.google.com/*</code>, <code>https://claude.ai/*</code>, and <code>http://localhost:11434/*</code> (local Ollama).
-        When you run a workflow, your inputs are sent directly to the AI service you chose under that provider's own privacy policy.
+        <code>https://chatgpt.com/*</code>, <code>https://gemini.google.com/*</code>, <code>https://claude.ai/*</code>, <code>http://localhost:11434/*</code> (local Ollama),
+        and optional official API endpoints: <code>https://api.openai.com/*</code>, <code>https://generativelanguage.googleapis.com/*</code>, and <code>https://api.anthropic.com/*</code>.
+        When you run a workflow or comparison, your inputs are sent directly from your browser to the AI service you selected under that provider's own privacy policy.
       </p>
 
       <h2>3. Extension Permissions</h2>
       <ul>
         <li><code>sidePanel</code>: Displays the AI Team Studio interface in Chrome's side panel.</li>
-        <li><code>storage</code>: Saves user settings and workflow state locally.</li>
-        <li><code>downloads</code>: Allows you to export workflow results or files to your computer when requested.</li>
+        <li><code>storage</code>: Saves user settings, optional API keys, and workflow state locally.</li>
+        <li><code>downloads</code>: Allows you to export workflow bundles, Markdown files, or backups to your computer when requested.</li>
+        <li><code>tabs</code>: Locates or opens your selected web AI tab (ChatGPT, Gemini, Claude) during assisted handoff without reading unrelated browsing history.</li>
       </ul>
 
       <h2>4. Data Sharing &amp; Tracking</h2>
@@ -108,14 +110,14 @@
 
       <h2>1. 개인정보 수집 및 저장 방식</h2>
       <ul>
-        <li><strong>외부 서버 미운영:</strong> 개발자는 사용자의 개인정보, 방문 기록, 프롬프트 내용을 수집하거나 저장하는 별도 서버를 운영하지 않습니다.</li>
-        <li><strong>브라우저 로컬 저장:</strong> 워크플로우, 프로젝트, 언어 설정 및 실행 기록은 사용자 브라우저 내부(<code>chrome.storage</code> 및 IndexedDB)에만 저장됩니다.</li>
+        <li><strong>외부 서버 미운영:</strong> 개발자는 사용자의 개인정보, 방문 기록, 프롬프트 내용, API 키를 수집하거나 저장하는 별도 서버를 운영하지 않습니다.</li>
+        <li><strong>브라우저 로컬 저장:</strong> 워크플로우, 프로젝트, 언어 설정, 사용자가 선택적으로 입력한 공식 API 키 및 실행 기록은 사용자 브라우저 내부(<code>chrome.storage</code> 및 IndexedDB)에만 저장됩니다.</li>
       </ul>
 
       <h2>2. 연동 서비스 및 권한 안내</h2>
       <ul>
-        <li><strong>호스트 권한:</strong> 사용자가 선택한 AI 서비스와의 연동을 위해 <code>chatgpt.com</code>, <code>gemini.google.com</code>, <code>claude.ai</code> 및 로컬 Ollama(<code>localhost:11434</code>)에 한해 접근 권한을 사용합니다.</li>
-        <li><strong>기능 권한:</strong> <code>sidePanel</code>(사이드 패널 UI 표시), <code>storage</code>(로컬 설정 저장), <code>downloads</code>(결과 파일 내보내기) 권한만 최소한으로 사용합니다.</li>
+        <li><strong>호스트 권한:</strong> 사용자가 선택한 AI 서비스와의 직접 연동을 위해 <code>chatgpt.com</code>, <code>gemini.google.com</code>, <code>claude.ai</code>, 로컬 Ollama(<code>localhost:11434</code>) 및 선택형 공식 API 엔드포인트(<code>api.openai.com</code>, <code>generativelanguage.googleapis.com</code>, <code>api.anthropic.com</code>)에 한해 접근 권한을 사용합니다.</li>
+        <li><strong>기능 권한:</strong> <code>sidePanel</code>(사이드 패널 UI 표시), <code>storage</code>(로컬 설정 및 선택형 API 키 저장), <code>downloads</code>(결과 파일·번들 내보내기), <code>tabs</code>(웹 AI 핸드오프 시 해당 AI 탭 전환/열기) 권한만 최소한으로 사용합니다.</li>
       </ul>
 
       <h2>3. 제3자 제공 및 추적 금지</h2>

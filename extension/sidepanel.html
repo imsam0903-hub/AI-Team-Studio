@@ -12,66 +12,37 @@
       <div class="top-title-group">
         <div class="app-logo" aria-hidden="true">AI</div>
         <h1 data-i18n="appName">AI Team Studio</h1>
-        <span id="versionBadge" class="version-badge">V1.2.0</span>
+        <span id="versionBadge" class="version-badge">V1.4.0</span>
       </div>
-      <span id="headerConnBadge" class="conn-summary-badge" hidden></span>
+      <button id="headerConnBadge" type="button" class="conn-summary-badge" hidden></button>
     </header>
 
-    <section class="nav-box" aria-label="Navigation">
-      <nav class="main-tabs" aria-label="Primary Navigation">
-        <button type="button" class="tab-btn active" data-tab="run" data-i18n="tabRun">실행</button>
-        <button type="button" class="tab-btn" data-tab="edit" data-i18n="tabEdit">편집</button>
-        <button type="button" class="tab-btn" data-tab="projects" data-i18n="tabProjects">프로젝트</button>
-      </nav>
+    <nav class="nav-box primary-nav-5" aria-label="Primary Navigation">
+      <button type="button" class="tab-btn active" data-tab="run" data-i18n="tabRun">실행</button>
+      <button type="button" class="tab-btn" data-tab="workflows" data-i18n="tabWorkflows">워크플로우</button>
+      <button type="button" class="tab-btn" data-tab="compare" data-i18n="subCompare">AI 비교</button>
+      <button type="button" class="tab-btn" data-tab="history" data-i18n="subHistory">작업 기록</button>
+      <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">설정</button>
+    </nav>
 
-      <div class="sub-nav-grid" aria-label="Quick Menu">
-        <button type="button" class="sub-btn" data-view="compare" data-i18n="subCompare">AI 비교</button>
-        <button type="button" class="sub-btn" data-view="results" data-i18n="subResults">결과물</button>
-        <button type="button" class="sub-btn" data-view="language" data-i18n="subLanguage">언어 설정</button>
-      </div>
-
-      <div class="sub-nav-grid" aria-label="Tools Menu">
-        <button type="button" class="sub-btn" data-view="history" data-i18n="subHistory">작업 기록</button>
-        <button type="button" class="sub-btn" data-view="connections" data-i18n="subConnections">AI 연결</button>
-        <button type="button" class="sub-btn" data-view="settings" data-i18n="subSettings">환경 설정</button>
-      </div>
-    </section>
+    <input id="attachFileInput" type="file" multiple hidden />
+    <datalist id="ollamaModelsDatalist"></datalist>
 
     <main id="mainContent">
-      <!-- Workflow Selector + User Request Input + Execution Controls -->
-      <section class="card run-workspace-card view-panel" data-panel="run edit projects compare">
+      <!-- ===================== 1. RUN TAB ===================== -->
+      <section class="card run-workspace-card view-panel" data-panel="run">
         <div class="workflow-top-row">
           <div class="workflow-select-wrap">
             <label for="workflowSelect" data-i18n="workflowLabel">워크플로우</label>
             <select id="workflowSelect"></select>
           </div>
-          <label class="checkbox-label auto-mode-toggle view-panel" data-panel="run compare">
+          <label class="checkbox-label auto-mode-toggle">
             <input id="chkAutoMode" type="checkbox" checked />
             <span data-i18n="autoModeLabel">자동 모드</span>
           </label>
         </div>
 
-        <div class="btn-group view-panel" data-panel="edit projects">
-          <button id="btnAddWorkflow" type="button" data-i18n="btnAdd">추가</button>
-          <button id="btnCloneWorkflow" type="button" data-i18n="btnClone">복제</button>
-          <button id="btnRenameWorkflow" type="button" data-i18n="btnRename">이름 변경</button>
-          <button id="btnDeleteWorkflow" type="button" class="danger" data-i18n="btnDelete">삭제</button>
-        </div>
-
-        <div class="btn-group secondary view-panel" data-panel="projects">
-          <button id="btnExportJson" type="button" data-i18n="btnExport">JSON 내보내기</button>
-          <button id="btnImportJson" type="button" data-i18n="btnImport">JSON 가져오기</button>
-          <button id="btnResetTemplates" type="button" data-i18n="btnReset">초기화</button>
-          <input id="importFileInput" type="file" accept="application/json" hidden />
-        </div>
-        <div class="btn-group secondary view-panel" data-panel="projects">
-          <button id="btnExportPersonalConfig" type="button">개인 설정 저장 (personal.json)</button>
-          <button id="btnImportPersonalConfig" type="button">개인 설정 불러오기</button>
-          <input id="importPersonalInput" type="file" accept="application/json" hidden />
-        </div>
-
-        <!-- Spacious User Request Panel (Run & Compare) -->
-        <div class="request-panel view-panel" data-panel="run compare">
+        <div class="request-panel">
           <div class="request-header">
             <label for="userRequestInput" data-i18n="requestInputLabel">무엇을 진행할까요?</label>
             <span class="request-hint" data-i18n="requestInputHint">요청 내용이 아래 단계 순서대로 전달됩니다</span>
@@ -79,8 +50,15 @@
           <textarea
             id="userRequestInput"
             class="request-textarea"
+            data-i18n-placeholder="requestPlaceholder"
             placeholder="하고 싶은 작업, 목표, 참고할 조건이나 현재 문제점을 자유롭게 적어주세요.&#10;작성한 내용을 바탕으로 아래 워크플로우 단계에 맞춰 순서대로 진행됩니다."
           ></textarea>
+
+          <label class="checkbox-label inline-option">
+            <input id="chkIncludeTextFiles" type="checkbox" checked />
+            <span data-i18n="includeTextFilesLabel">첨부 텍스트 파일 본문 포함 (.txt, .md, .json, .csv)</span>
+          </label>
+
           <div id="runAttachedFiles" class="attached-chips"></div>
 
           <div class="request-actions">
@@ -94,106 +72,246 @@
         </div>
       </section>
 
-      <!-- Workflow Steps (Timeline in Run, Full Editor in Edit/Compare) -->
-      <section class="card steps-section view-panel" data-panel="run edit compare">
+      <section class="card steps-section view-panel" data-panel="run">
         <div class="section-header">
           <h2 data-i18n="stepsTitle">워크플로우 단계</h2>
-          <button id="btnGoEditTab" type="button" class="link-btn view-panel" data-panel="run" data-i18n="btnEditStepsLink">편집 탭에서 수정 →</button>
-          <div class="btn-group view-panel" data-panel="edit compare">
+          <button id="btnGoEditTab" type="button" class="link-btn" data-i18n="btnEditStepsLink">워크플로우 편집 →</button>
+        </div>
+        <div id="runStepsList" class="steps-list"></div>
+      </section>
+
+      <!-- ===================== 2. WORKFLOWS TAB (Edit + Projects) ===================== -->
+      <section class="card workflows-manager-card view-panel" data-panel="workflows" hidden>
+        <div class="section-header">
+          <h2 data-i18n="workflowsManageTitle">워크플로우 목록</h2>
+          <div class="btn-group">
+            <button id="btnAddWorkflow" type="button" class="primary btn-mini" data-i18n="btnAdd">추가</button>
+            <button id="btnCloneWorkflow" type="button" class="btn-mini" data-i18n="btnClone">복제</button>
+            <button id="btnRenameWorkflow" type="button" class="btn-mini" data-i18n="btnRename">이름 변경</button>
+            <button id="btnDeleteWorkflow" type="button" class="danger btn-mini" data-i18n="btnDelete">삭제</button>
+          </div>
+        </div>
+        <div id="workflowCardsList" class="workflow-cards-list"></div>
+      </section>
+
+      <section class="card steps-section view-panel" data-panel="workflows" hidden>
+        <div class="section-header">
+          <h2 data-i18n="stepsEditTitle">단계 편집</h2>
+          <div class="btn-group">
             <button id="btnAddStep" type="button" data-i18n="btnAddStep">+ 단계 추가</button>
             <button id="btnSaveWorkflow" type="button" class="primary" data-i18n="btnSave">저장</button>
           </div>
         </div>
+        <p class="helper-text" data-i18n="promptVarsHint">프롬프트에서 {{request}}, {{prev}}, {{files}} 변수를 사용하면 원하는 위치에 자동 치환됩니다.</p>
         <div id="stepsSaveStatus" class="status-banner" role="status"></div>
-        <div id="stepsList" class="steps-list"></div>
+        <div id="editStepsList" class="steps-list"></div>
       </section>
 
-      <section class="card files-section view-panel" data-panel="results history" hidden>
+      <section class="card backup-section view-panel" data-panel="workflows" hidden>
         <div class="section-header">
-          <h2 data-i18n="filesTitle">결과물 및 프로젝트 파일</h2>
+          <h2 data-i18n="backupTitle">백업 및 복원</h2>
+          <button id="btnResetTemplates" type="button" class="danger btn-mini" data-i18n="btnReset">기본 템플릿 초기화</button>
+        </div>
+        <p class="helper-text" data-i18n="backupHelp">전체 백업은 워크플로우·AI 연결·개인 커스텀 설정을 모두 포함합니다.</p>
+        <div class="btn-group">
+          <button id="btnExportPersonalConfig" type="button" class="primary" data-i18n="btnExportPersonal">전체 백업 저장 (personal.json)</button>
+          <button id="btnImportPersonalConfig" type="button" data-i18n="btnImportPersonal">전체 백업 불러오기</button>
+          <input id="importPersonalInput" type="file" accept="application/json" hidden />
+        </div>
+        <div class="btn-group secondary">
+          <button id="btnExportJson" type="button" data-i18n="btnExport">워크플로우만 내보내기</button>
+          <button id="btnImportJson" type="button" data-i18n="btnImport">워크플로우만 가져오기</button>
+          <input id="importFileInput" type="file" accept="application/json" hidden />
+        </div>
+        <div id="backupStatus" class="status-banner" role="status"></div>
+      </section>
+
+      <!-- ===================== 3. AI COMPARE TAB ===================== -->
+      <section class="card compare-setup-card view-panel" data-panel="compare" hidden>
+        <div class="section-header">
+          <h2 data-i18n="compareTitle">AI 답변 비교</h2>
+          <span id="compareCountBadge" class="version-badge">0</span>
+        </div>
+        <p class="helper-text" data-i18n="compareHelp">비교할 AI를 2개 이상 선택하고 동일한 질문을 실행해 답변을 나란히 확인하세요.</p>
+        <div id="compareProviderPicker" class="compare-picker"></div>
+
+        <textarea
+          id="comparePromptInput"
+          class="request-textarea compare-textarea"
+          data-i18n-placeholder="comparePromptPlaceholder"
+          placeholder="여러 AI에게 동일하게 물어볼 질문이나 작업을 입력하세요..."
+        ></textarea>
+
+        <div class="request-actions">
+          <button id="btnClearCompare" type="button" class="ghost-btn" data-i18n="btnClearCompare">초기화</button>
           <div class="btn-group">
-            <button id="btnAttachFile" type="button" data-i18n="btnAttach">파일 첨부</button>
-            <button id="btnExportBundle" type="button" data-i18n="btnExportBundle">번들 내보내기</button>
-            <input id="attachFileInput" type="file" multiple hidden />
+            <button id="btnStopCompare" type="button" class="danger" disabled data-i18n="btnStop">중지</button>
+            <button id="btnRunCompare" type="button" class="primary" data-i18n="btnRunCompare">AI 비교 실행</button>
           </div>
         </div>
-        <div id="resultsList" class="results-list"></div>
+        <div id="compareStatus" class="status-banner" role="status"></div>
+      </section>
+
+      <section id="compareResultsCard" class="card compare-results-card view-panel" data-panel="compare" hidden>
+        <div class="section-header">
+          <h2 data-i18n="compareResultsTitle">비교 결과</h2>
+          <div class="btn-group">
+            <button id="btnCopyCompareSummary" type="button" class="btn-mini" data-i18n="btnCopyCompare">비교 정리 복사</button>
+            <button id="btnSaveCompareHistory" type="button" class="primary btn-mini" data-i18n="btnSaveCompare">기록에 저장</button>
+          </div>
+        </div>
+        <div id="compareResultsList" class="compare-results-list"></div>
+      </section>
+
+      <!-- ===================== 4. HISTORY & FILES TAB ===================== -->
+      <section class="card history-section view-panel" data-panel="history" hidden>
+        <div class="section-header">
+          <h2 data-i18n="historyTitle">작업 기록</h2>
+          <div class="btn-group">
+            <button id="btnExportBundle" type="button" class="btn-mini" data-i18n="btnExportBundle">번들 내보내기</button>
+            <button id="btnClearResults" type="button" class="btn-mini danger" data-i18n="btnClearResults" hidden>기록 비우기</button>
+          </div>
+        </div>
+
+        <div class="history-toolbar">
+          <input id="historySearchInput" type="search" data-i18n-placeholder="historySearchPlaceholder" placeholder="요청, 역할, 내용 검색..." />
+          <select id="historyScopeSelect" aria-label="History Filter">
+            <option value="all" data-i18n="historyScopeAll">전체 워크플로우</option>
+            <option value="active" data-i18n="historyScopeActive">현재 워크플로우</option>
+          </select>
+        </div>
+
+        <div id="historySessionsList" class="history-sessions-list"></div>
+      </section>
+
+      <section class="card files-section view-panel" data-panel="history" hidden>
+        <div class="section-header">
+          <h2 data-i18n="filesSectionTitle">첨부 파일</h2>
+          <div class="btn-group">
+            <button id="btnAttachFile" type="button" class="btn-mini" data-i18n="btnAttach">파일 첨부</button>
+            <button id="btnClearFiles" type="button" class="btn-mini danger" data-i18n="btnClearFiles" hidden>첨부 비우기</button>
+          </div>
+        </div>
+        <p id="filesActiveWfLabel" class="helper-text"></p>
         <div id="filesList" class="files-list"></div>
       </section>
 
-      <section class="card language-section view-panel" data-panel="language" hidden>
-        <div class="section-header">
-          <h2 data-i18n="languageTitle">언어 설정</h2>
+      <!-- ===================== 5. SETTINGS TAB (Connections + Custom + Language) ===================== -->
+      <section class="card settings-shell view-panel" data-panel="settings" hidden>
+        <div class="settings-subtabs" role="tablist">
+          <button type="button" class="settings-subtab active" data-subtab="connections" data-i18n="subConnections">AI 연결</button>
+          <button type="button" class="settings-subtab" data-subtab="custom" data-i18n="subCustomSettings">개인 커스텀</button>
+          <button type="button" class="settings-subtab" data-subtab="language" data-i18n="subLanguage">언어 설정</button>
         </div>
-        <div class="row">
-          <label for="uiLocaleSelect" data-i18n="uiLanguageLabel">UI 및 응답 언어</label>
-          <select id="uiLocaleSelect" aria-label="UI Language"></select>
-        </div>
-        <p class="helper-text" data-i18n="languageHelp">선택한 언어로 화면과 AI 기본 응답 언어가 함께 적용됩니다.</p>
-      </section>
 
-      <section class="card connections-section view-panel" data-panel="connections" hidden>
-        <div class="section-header">
-          <h2 data-i18n="connectionsTitle">AI 연결 상태</h2>
-          <div class="btn-group">
-            <button id="btnRestoreConnections" type="button" data-i18n="btnRestoreConn">기본 복원</button>
-            <button id="btnCheckConnections" type="button" data-i18n="btnCheckConn">상태 확인</button>
+        <!-- Settings: Connections -->
+        <div class="settings-pane" data-settings-pane="connections">
+          <div class="section-header">
+            <h2 data-i18n="connectionsTitle">AI 연결 상태</h2>
+            <div class="btn-group">
+              <button id="btnRestoreConnections" type="button" class="btn-mini" data-i18n="btnRestoreConn">기본 복원</button>
+              <button id="btnCheckConnections" type="button" class="btn-mini" data-i18n="btnCheckConn">상태 확인</button>
+            </div>
           </div>
-        </div>
 
-        <div class="connection-add-box">
-          <div class="connection-add-row">
-            <input id="connNameInput" type="text" placeholder="AI 이름 (예: Perplexity)" />
-            <select id="connModeSelect" aria-label="Connection Mode">
-              <option value="web_account" data-i18n="connModeWeb">웹 계정</option>
-              <option value="local_api" data-i18n="connModeLocal">로컬 API (Ollama)</option>
-            </select>
+          <div class="connection-add-box">
+            <div class="connection-add-row">
+              <input id="connNameInput" type="text" data-i18n-placeholder="connNamePlaceholder" placeholder="AI 이름 (예: Perplexity)" />
+              <select id="connModeSelect" aria-label="Connection Mode">
+                <option value="web_account" data-i18n="connModeWeb">웹 계정</option>
+                <option value="api_key" data-i18n="connModeApiKey">공식 API 키 (자동 실행)</option>
+                <option value="local_api" data-i18n="connModeLocal">로컬 API (Ollama)</option>
+              </select>
+            </div>
+
+            <div id="connApiKeyFields" class="connection-api-fields" hidden>
+              <div class="connection-add-row">
+                <select id="connApiVendorSelect" aria-label="API Vendor">
+                  <option value="openai">OpenAI (ChatGPT API)</option>
+                  <option value="gemini">Google Gemini API</option>
+                  <option value="anthropic">Anthropic Claude API</option>
+                </select>
+                <input id="connModelInput" type="text" data-i18n-placeholder="connModelPlaceholder" placeholder="모델명 (예: gpt-4o-mini)" />
+              </div>
+              <input id="connApiKeyInput" type="password" autocomplete="off" data-i18n-placeholder="connApiKeyPlaceholder" placeholder="API 키 입력 (브라우저 로컬에만 저장됩니다)" />
+            </div>
+
+            <div class="connection-url-row">
+              <input id="connUrlInput" type="url" data-i18n-placeholder="connUrlPlaceholder" placeholder="연결 URL (예: https://www.perplexity.ai/)" />
+              <button id="btnAddConnection" type="button" class="primary" data-i18n="btnAddConn">+ 추가</button>
+            </div>
           </div>
-          <div class="connection-url-row">
-            <input id="connUrlInput" type="url" placeholder="연결 URL (예: https://www.perplexity.ai/)" />
-            <button id="btnAddConnection" type="button" class="primary" data-i18n="btnAddConn">+ 추가</button>
+
+          <div id="connectionsList" class="files-list"></div>
+          <div id="connectionsStatus" class="status-banner" role="status"></div>
+        </div>
+
+        <!-- Settings: Custom -->
+        <div class="settings-pane" data-settings-pane="custom" hidden>
+          <div class="section-header">
+            <h2 data-i18n="settingsTitle">환경 설정 (개인 커스텀)</h2>
+            <button id="btnSaveCustomSettings" type="button" class="primary" data-i18n="btnSave">저장</button>
           </div>
-        </div>
 
-        <div id="connectionsList" class="files-list"></div>
-        <div id="connectionsStatus" class="status-banner" role="status"></div>
-      </section>
+          <label class="checkbox-label">
+            <input id="chkApplyCustomInstruction" type="checkbox" checked />
+            <span data-i18n="applyCustomLabel">실행 시 개인 커스텀 설정 자동 반영</span>
+          </label>
 
-      <section class="card settings-section view-panel" data-panel="settings" hidden>
-        <div class="section-header">
-          <h2 data-i18n="settingsTitle">환경 설정 (개인 커스텀)</h2>
-          <button id="btnSaveCustomSettings" type="button" class="primary" data-i18n="btnSave">저장</button>
-        </div>
-
-        <label class="checkbox-label">
-          <input id="chkApplyCustomInstruction" type="checkbox" checked />
-          <span data-i18n="applyCustomLabel">실행 시 개인 커스텀 설정 자동 반영</span>
-        </label>
-
-        <div class="field-group">
-          <label for="customInstruction" data-i18n="customInstructionLabel">공통 커스텀 지침 / 페르소나</label>
-          <textarea id="customInstruction" placeholder="예: 항상 핵심 요약 먼저 제시하고, 한국어 존댓말로 작성해 주세요."></textarea>
-        </div>
-
-        <div class="field-group">
-          <label for="ollamaModelInput" data-i18n="ollamaModelLabel">로컬 Ollama 기본 모델</label>
-          <input id="ollamaModelInput" type="text" placeholder="llama3.2" />
-        </div>
-
-        <div class="field-group">
-          <label data-i18n="customItemsLabel">나만의 커스텀 설정 항목</label>
-          <div class="custom-add-row">
-            <input id="customKeyInput" type="text" placeholder="항목 이름 (예: 어조)" />
-            <input id="customValueInput" type="text" placeholder="설정 값 (예: 간결하게)" />
-            <button id="btnAddCustomItem" type="button" data-i18n="btnAddCustom">+ 추가</button>
+          <div class="field-group">
+            <label for="customInstruction" data-i18n="customInstructionLabel">공통 커스텀 지침 / 페르소나</label>
+            <textarea id="customInstruction" data-i18n-placeholder="customInstructionPlaceholder" placeholder="예: 항상 핵심 요약 먼저 제시하고, 한국어 존댓말로 작성해 주세요."></textarea>
           </div>
-          <div id="customItemsList" class="custom-items-list"></div>
+
+          <div class="field-group">
+            <label for="ollamaModelInput" data-i18n="ollamaModelLabel">로컬 Ollama 기본 모델</label>
+            <div class="ollama-model-row">
+              <input id="ollamaModelInput" type="text" list="ollamaModelsDatalist" placeholder="llama3.2" />
+              <button id="btnLoadOllamaModels" type="button" class="btn-mini" data-i18n="btnLoadOllamaModels">모델 불러오기</button>
+            </div>
+            <div id="ollamaModelsStatus" class="status-banner" role="status"></div>
+          </div>
+
+          <div class="field-group">
+            <label data-i18n="customItemsLabel">나만의 커스텀 설정 항목</label>
+            <div class="custom-add-row">
+              <input id="customKeyInput" type="text" data-i18n-placeholder="customKeyPlaceholder" placeholder="항목 이름 (예: 어조)" />
+              <input id="customValueInput" type="text" data-i18n-placeholder="customValuePlaceholder" placeholder="설정 값 (예: 간결하게)" />
+              <button id="btnAddCustomItem" type="button" data-i18n="btnAddCustom">+ 추가</button>
+            </div>
+            <div id="customItemsList" class="custom-items-list"></div>
+          </div>
+
+          <div id="settingsStatus" class="status-banner" role="status"></div>
         </div>
 
-        <div id="settingsStatus" class="status-banner" role="status"></div>
+        <!-- Settings: Language -->
+        <div class="settings-pane" data-settings-pane="language" hidden>
+          <div class="section-header">
+            <h2 data-i18n="languageTitle">언어 설정</h2>
+          </div>
+          <div class="row">
+            <label for="uiLocaleSelect" data-i18n="uiLanguageLabel">UI 및 응답 언어</label>
+            <select id="uiLocaleSelect" aria-label="UI Language"></select>
+          </div>
+          <p class="helper-text" data-i18n="languageHelp">선택한 언어로 화면과 AI 기본 응답 언어가 함께 적용됩니다.</p>
+        </div>
       </section>
     </main>
   </div>
+
+  <!-- Inline Input Modal (Replaces window.prompt) -->
+  <div id="appModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <input id="modalInput" type="text" class="modal-input" />
+      <div class="modal-actions">
+        <button id="modalCancelBtn" type="button" data-i18n="btnCancel">취소</button>
+        <button id="modalConfirmBtn" type="button" class="primary" data-i18n="btnConfirm">확인</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="src/ui/sidepanel.js"></script>
 </body>
 </html>

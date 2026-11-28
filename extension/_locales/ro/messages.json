@@ -184,5 +184,386 @@
   },
   "tplCustomName": {
     "message": "Custom Workflow"
+  },
+  "requestInputLabel": {
+    "message": "What would you like to work on?"
+  },
+  "requestInputHint": {
+    "message": "Your request is passed through the steps below in order"
+  },
+  "requestPlaceholder": {
+    "message": "Describe your goal, task, constraints, or current issue freely.\nThe workflow below will run step by step based on your input."
+  },
+  "btnEditStepsLink": {
+    "message": "Edit in Editor tab →"
+  },
+  "btnExportPersonal": {
+    "message": "Export Personal Config (personal.json)"
+  },
+  "btnImportPersonal": {
+    "message": "Import Personal Config"
+  },
+  "resultsSectionTitle": {
+    "message": "Run Results"
+  },
+  "filesSectionTitle": {
+    "message": "Attached Files"
+  },
+  "btnClearResults": {
+    "message": "Clear Results"
+  },
+  "btnClearFiles": {
+    "message": "Clear Files"
+  },
+  "emptyResults": {
+    "message": "No saved results yet. Run a workflow to see outputs here."
+  },
+  "emptyFiles": {
+    "message": "No project files attached."
+  },
+  "btnCopy": {
+    "message": "Copy"
+  },
+  "copiedMsg": {
+    "message": "Copied"
+  },
+  "removeAttachedFile": {
+    "message": "Remove attached file"
+  },
+  "connConnectedSingle": {
+    "message": "{name} connected"
+  },
+  "connConnectedMulti": {
+    "message": "{name} +{count} linked"
+  },
+  "unsavedChangesNotice": {
+    "message": "You have unsaved changes. Click Save to apply."
+  },
+  "confirmDiscardChanges": {
+    "message": "You have unsaved workflow changes. Leave without saving?"
+  },
+  "settingsSavedMsg": {
+    "message": "Saved."
+  },
+  "customItemAddedMsg": {
+    "message": "Custom item added."
+  },
+  "customItemDeletedMsg": {
+    "message": "Item deleted."
+  },
+  "statusIdle": {
+    "message": "Idle"
+  },
+  "statusRunning": {
+    "message": "Running..."
+  },
+  "statusDone": {
+    "message": "Done"
+  },
+  "statusError": {
+    "message": "Error"
+  },
+  "statusStopped": {
+    "message": "Stopped"
+  },
+  "stepRunningDetail": {
+    "message": "Running task on {provider}..."
+  },
+  "roleInstructionLabel": {
+    "message": "Role Instruction"
+  },
+  "stepIdleGuide": {
+    "message": "Write your request above and click Run Workflow to start this step."
+  },
+  "connToggleOn": {
+    "message": "Enable"
+  },
+  "connToggleOff": {
+    "message": "Disable"
+  },
+  "connEnabledMsg": {
+    "message": "{name} enabled"
+  },
+  "connDisabledMsg": {
+    "message": "{name} disabled"
+  },
+  "confirmDeleteConnection": {
+    "message": "Delete the '{name}' connection?"
+  },
+  "connDeletedMsg": {
+    "message": "{name} connection deleted."
+  },
+  "connAddedMsg": {
+    "message": "{name} connection added."
+  },
+  "connAddFailedMsg": {
+    "message": "Failed to add connection."
+  },
+  "connRestoredMsg": {
+    "message": "Default AI connections restored."
+  },
+  "confirmClearResults": {
+    "message": "Delete all saved results for the current workflow?"
+  },
+  "confirmClearFiles": {
+    "message": "Delete all attached files for the current workflow?"
+  },
+  "cannotDeleteLastWorkflow": {
+    "message": "At least one workflow must remain."
+  },
+  "confirmDeleteWorkflow": {
+    "message": "Delete the '{name}' workflow?"
+  },
+  "workflowSavedMsg": {
+    "message": "Workflow saved."
+  },
+  "confirmResetTemplates": {
+    "message": "Reset all workflows to default templates?"
+  },
+  "personalConfigLoadedMsg": {
+    "message": "Personal config (personal.json) loaded."
+  },
+  "personalConfigErrorMsg": {
+    "message": "Could not read personal config file."
+  },
+  "emptyRequestWarning": {
+    "message": "Please enter your request in the input box above first."
+  },
+  "errProviderDeleted": {
+    "message": "The selected AI connection ({provider}) was deleted and cannot run."
+  },
+  "errProviderDisabled": {
+    "message": "{provider} is disabled. Please enable it in AI Links."
+  },
+  "runningStepStatus": {
+    "message": "Running {role} ({provider})..."
+  },
+  "connNamePlaceholder": {
+    "message": "AI Name (e.g., Perplexity)"
+  },
+  "connUrlPlaceholder": {
+    "message": "URL (e.g., https://www.perplexity.ai/)"
+  },
+  "customInstructionPlaceholder": {
+    "message": "e.g., Always start with an executive summary and keep the tone concise."
+  },
+  "customKeyPlaceholder": {
+    "message": "Key (e.g., Tone)"
+  },
+  "customValuePlaceholder": {
+    "message": "Value (e.g., Concise)"
+  },
+  "btnRestoreConn": {
+    "message": "Restaurează implicit"
+  },
+  "btnAddConn": {
+    "message": "+ Adaugă"
+  },
+  "connModeWeb": {
+    "message": "Cont web"
+  },
+  "connModeLocal": {
+    "message": "API local (Ollama)"
+  },
+  "connBadgeWeb": {
+    "message": "Web"
+  },
+  "connBadgeLocal": {
+    "message": "API local"
+  },
+  "connStatusOk": {
+    "message": "Disponibil"
+  },
+  "connStatusCheck": {
+    "message": "Necesită verificare"
+  },
+  "connStatusOff": {
+    "message": "Oprit"
+  },
+  "connDeleted": {
+    "message": "Șters"
+  },
+  "connEmpty": {
+    "message": "Nu există conexiuni AI. Adaugă una mai sus sau restaurează valorile implicite."
+  },
+  "tabWorkflows": {
+    "message": "Workflows"
+  },
+  "tabSettings": {
+    "message": "Settings"
+  },
+  "includeTextFilesLabel": {
+    "message": "Include attached text file contents (.txt, .md, .json, .csv)"
+  },
+  "workflowsManageTitle": {
+    "message": "Workflow List"
+  },
+  "stepsEditTitle": {
+    "message": "Edit Steps"
+  },
+  "backupTitle": {
+    "message": "Backup & Restore"
+  },
+  "backupHelp": {
+    "message": "Full backup includes workflows, AI connections, and personal custom settings."
+  },
+  "compareTitle": {
+    "message": "AI Response Comparison"
+  },
+  "compareHelp": {
+    "message": "Select 2+ AIs and run the same prompt to compare responses side by side."
+  },
+  "comparePromptPlaceholder": {
+    "message": "Enter a shared question or task to compare across AIs..."
+  },
+  "btnClearCompare": {
+    "message": "Reset"
+  },
+  "btnRunCompare": {
+    "message": "Run Comparison"
+  },
+  "compareResultsTitle": {
+    "message": "Comparison Results"
+  },
+  "btnCopyCompare": {
+    "message": "Copy Summary"
+  },
+  "btnSaveCompare": {
+    "message": "Save to History"
+  },
+  "historyTitle": {
+    "message": "Run History"
+  },
+  "historySearchPlaceholder": {
+    "message": "Search requests, roles, or content..."
+  },
+  "historyScopeAll": {
+    "message": "All Workflows"
+  },
+  "historyScopeActive": {
+    "message": "Current Workflow"
+  },
+  "subCustomSettings": {
+    "message": "Custom"
+  },
+  "stepCountLabel": {
+    "message": "{count} steps"
+  },
+  "statusWaiting": {
+    "message": "Awaiting Reply"
+  },
+  "btnCopyPrompt": {
+    "message": "Copy Prompt"
+  },
+  "btnOpenAiTab": {
+    "message": "Open AI Tab"
+  },
+  "pasteReplyLabel": {
+    "message": "Paste the AI response below to pass it to the next step:"
+  },
+  "pasteReplyPlaceholder": {
+    "message": "Paste the response from the web AI here..."
+  },
+  "btnSaveAndContinue": {
+    "message": "Save & Run Next Step"
+  },
+  "btnSaveReplyDone": {
+    "message": "Save & Finish"
+  },
+  "emptyPasteWarning": {
+    "message": "Please paste the AI response first."
+  },
+  "compareSelectedCount": {
+    "message": "{count} selected"
+  },
+  "compareWebPlaceholder": {
+    "message": "Copy the prompt, run it in the AI tab, and paste the response here to compare."
+  },
+  "compareEmptyPrompt": {
+    "message": "Please enter a prompt to compare first."
+  },
+  "compareMinTwo": {
+    "message": "Please select at least 2 AIs to compare."
+  },
+  "compareRunningStatus": {
+    "message": "Running comparison across selected AIs..."
+  },
+  "compareWebReadyStatus": {
+    "message": "For web AIs, copy the prompt and paste each reply into its card to compare."
+  },
+  "compareSavedHistoryMsg": {
+    "message": "Comparison saved to History."
+  },
+  "emptyHistorySearch": {
+    "message": "No history records match your search."
+  },
+  "btnExportMd": {
+    "message": "Save Markdown"
+  },
+  "btnDeleteSession": {
+    "message": "Delete Session"
+  },
+  "confirmDeleteSession": {
+    "message": "Delete this run history session?"
+  },
+  "filesForWorkflowLabel": {
+    "message": "Active workflow: {name}"
+  },
+  "workflowImportedMsg": {
+    "message": "Workflows imported."
+  },
+  "templatesResetMsg": {
+    "message": "Reset to default templates."
+  },
+  "handoffWaitingStatus": {
+    "message": "{role} ({provider}): Copy the prompt, run it, and paste the reply to continue."
+  },
+  "promptVarsHint": {
+    "message": "Use {{request}}, {{prev}}, and {{files}} in prompts to inject values at exact positions."
+  },
+  "connModeApiKey": {
+    "message": "Official API Key (Auto Run)"
+  },
+  "connBadgeApiKey": {
+    "message": "API Key"
+  },
+  "connModelLabel": {
+    "message": "Model"
+  },
+  "connModelPlaceholder": {
+    "message": "Model (e.g., gpt-4o-mini)"
+  },
+  "connApiKeyPlaceholder": {
+    "message": "Enter API key (stored locally in your browser only)"
+  },
+  "connUrlOptionalPlaceholder": {
+    "message": "Custom endpoint URL (leave blank for official default)"
+  },
+  "btnLoadOllamaModels": {
+    "message": "Load Models"
+  },
+  "loadingOllamaModels": {
+    "message": "Loading Ollama models..."
+  },
+  "ollamaModelsEmpty": {
+    "message": "No Ollama models installed."
+  },
+  "ollamaModelsLoaded": {
+    "message": "Loaded {count} models. Pick one in the input box."
+  },
+  "ollamaModelsError": {
+    "message": "Cannot reach Ollama server. Make sure Ollama is running locally."
+  },
+  "stepModelPlaceholder": {
+    "message": "Step model override (optional · uses default if blank)"
+  },
+  "btnCancel": {
+    "message": "Cancel"
+  },
+  "btnConfirm": {
+    "message": "Confirm"
+  },
+  "systemLanguageOption": {
+    "message": "Limba sistemului ({lang})"
   }
 }

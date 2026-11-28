@@ -1,6 +1,6 @@
 # AI Team Studio
 
-Open-source AI workflow management Chrome extension (Manifest V3, v1.2.0) for **ChatGPT**, **Gemini**, **Claude**, and **Ollama**. Build, customize, and manage multi-AI workflows directly from your browser side panel.
+Open-source AI workflow management Chrome extension (Manifest V3, v1.4.0) for **ChatGPT**, **Gemini**, **Claude**, and **Ollama**. Build, customize, and manage multi-AI workflows directly from your browser side panel.
 
 - **Homepage**: https://imsam0903-hub.github.io/AI-Team-Studio/
 - **Privacy Policy**: https://imsam0903-hub.github.io/AI-Team-Studio/privacy.html
@@ -37,7 +37,7 @@ AI-Team-Studio/
 
 ## Local Installation (Developer Mode)
 
-1. Download `AI-Team-Studio-v1.2.0-open-source.zip` (or clone this repository).
+1. Download `AI-Team-Studio-v1.4.0-open-source.zip` (or clone this repository).
 2. Open Chrome and go to `chrome://extensions/`.
 3. Enable **Developer mode** in the top-right corner.
 4. Click **Load unpacked** and select the `extension/` folder.

@@ -1,9 +1,12 @@
 {
+  "packageName": {
+    "message": "AI Team Studio - 멀티 AI 사이드패널"
+  },
   "appName": {
     "message": "AI Team Studio"
   },
   "appDescription": {
-    "message": "여러 AI 모델의 워크플로우를 조합하고 실행하는 사이드패널 스튜디오"
+    "message": "브라우저 사이드패널에서 ChatGPT, Gemini, Claude, Ollama로 여러 단계의 AI 작업을 구성하고 실행하세요."
   },
   "tabRun": {
     "message": "실행"
@@ -565,5 +568,26 @@
   },
   "systemLanguageOption": {
     "message": "시스템 언어 ({lang})"
+  },
+  "themeTitle": {
+    "message": "화면 테마"
+  },
+  "uiThemeLabel": {
+    "message": "테마 모드"
+  },
+  "themeSystem": {
+    "message": "시스템 설정"
+  },
+  "themeLight": {
+    "message": "라이트 모드"
+  },
+  "themeDark": {
+    "message": "다크 모드"
+  },
+  "themeHelp": {
+    "message": "시스템 설정을 선택하면 브라우저(OS)의 다크 모드에 맞춰 자동 전환됩니다."
+  },
+  "themeToggleTooltip": {
+    "message": "테마 전환 (라이트 / 다크)"
   }
 }

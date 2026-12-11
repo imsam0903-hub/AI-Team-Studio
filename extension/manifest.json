@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "__MSG_appName__",
+  "name": "__MSG_packageName__",
   "description": "__MSG_appDescription__",
-  "version": "1.4.0",
-  "version_name": "1.4.0",
+  "version": "1.4.1",
+  "version_name": "1.4.1",
   "default_locale": "en",
   "permissions": [
     "sidePanel",
@@ -28,7 +28,7 @@
     "default_path": "sidepanel.html"
   },
   "action": {
-    "default_title": "__MSG_appName__",
+    "default_title": "__MSG_packageName__",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

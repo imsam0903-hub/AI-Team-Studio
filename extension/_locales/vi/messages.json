@@ -1,9 +1,12 @@
 {
+  "packageName": {
+    "message": "AI Team Studio - Multi-AI Side Panel"
+  },
   "appName": {
     "message": "AI Team Studio"
   },
   "appDescription": {
-    "message": "Side-panel studio for composing and running multi-AI workflows"
+    "message": "Chạy quy trình với ChatGPT, Gemini, Claude và Ollama trong bảng điều khiển bên của trình duyệt."
   },
   "tabRun": {
     "message": "Chạy"
@@ -565,5 +568,26 @@
   },
   "systemLanguageOption": {
     "message": "Ngôn ngữ hệ thống ({lang})"
+  },
+  "themeTitle": {
+    "message": "Giao diện"
+  },
+  "uiThemeLabel": {
+    "message": "Chế độ chủ đề"
+  },
+  "themeSystem": {
+    "message": "Mặc định hệ thống"
+  },
+  "themeLight": {
+    "message": "Sáng"
+  },
+  "themeDark": {
+    "message": "Tối"
+  },
+  "themeHelp": {
+    "message": "Tự động theo chế độ tối của trình duyệt hoặc hệ điều hành khi chọn Mặc định hệ thống."
+  },
+  "themeToggleTooltip": {
+    "message": "Chuyển chủ đề (Sáng / Tối)"
   }
 }

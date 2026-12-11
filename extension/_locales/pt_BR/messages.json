@@ -1,9 +1,12 @@
 {
+  "packageName": {
+    "message": "AI Team Studio - Multi-AI Side Panel"
+  },
   "appName": {
     "message": "AI Team Studio"
   },
   "appDescription": {
-    "message": "Side-panel studio for composing and running multi-AI workflows"
+    "message": "Execute fluxos de trabalho com ChatGPT, Gemini, Claude e Ollama no painel lateral do navegador."
   },
   "tabRun": {
     "message": "Executar"
@@ -565,5 +568,26 @@
   },
   "systemLanguageOption": {
     "message": "Idioma do sistema ({lang})"
+  },
+  "themeTitle": {
+    "message": "Aparência"
+  },
+  "uiThemeLabel": {
+    "message": "Modo de tema"
+  },
+  "themeSystem": {
+    "message": "Padrão do sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Escuro"
+  },
+  "themeHelp": {
+    "message": "Acompanha automaticamente o modo escuro do navegador ou sistema no padrão do sistema."
+  },
+  "themeToggleTooltip": {
+    "message": "Alternar tema (Claro / Escuro)"
   }
 }

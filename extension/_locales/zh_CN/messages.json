@@ -1,9 +1,12 @@
 {
+  "packageName": {
+    "message": "AI Team Studio - Multi-AI Side Panel"
+  },
   "appName": {
     "message": "AI Team Studio"
   },
   "appDescription": {
-    "message": "Side-panel studio for composing and running multi-AI workflows"
+    "message": "在浏览器侧边栏中运行由 ChatGPT、Gemini、Claude 和 Ollama 组成的工作流。"
   },
   "tabRun": {
     "message": "运行"
@@ -565,5 +568,26 @@
   },
   "systemLanguageOption": {
     "message": "系统语言 ({lang})"
+  },
+  "themeTitle": {
+    "message": "外观主题"
+  },
+  "uiThemeLabel": {
+    "message": "主题模式"
+  },
+  "themeSystem": {
+    "message": "跟随系统"
+  },
+  "themeLight": {
+    "message": "浅色模式"
+  },
+  "themeDark": {
+    "message": "深色模式"
+  },
+  "themeHelp": {
+    "message": "选择“跟随系统”时，将自动匹配浏览器或操作系统的深色模式。"
+  },
+  "themeToggleTooltip": {
+    "message": "切换主题 (浅色 / 深色)"
   }
 }

@@ -16,6 +16,8 @@ import { FileManager } from '../files/file-manager.js';
 
 const STORAGE_KEY_CUSTOM_SETTINGS = 'ats_custom_settings';
 const STORAGE_KEY_USER_REQUESTS = 'ats_user_requests';
+const STORAGE_KEY_UI_THEME = 'ats_ui_theme';
+let currentThemeMode = 'system';
 const COMPARE_WORKFLOW_ID = '__compare__';
 
 const fileManager = new FileManager();
@@ -53,7 +55,9 @@ let customSettings = {
 const el = {
   versionBadge: document.getElementById('versionBadge'),
   headerConnBadge: document.getElementById('headerConnBadge'),
+  btnThemeToggle: document.getElementById('btnThemeToggle'),
   uiLocaleSelect: document.getElementById('uiLocaleSelect'),
+  uiThemeSelect: document.getElementById('uiThemeSelect'),
   workflowSelect: document.getElementById('workflowSelect'),
   userRequestInput: document.getElementById('userRequestInput'),
   chkIncludeTextFiles: document.getElementById('chkIncludeTextFiles'),
@@ -119,6 +123,7 @@ const el = {
 
 async function bootstrap() {
   await i18n.init();
+  await initTheme();
   await initProviders();
   await loadCustomSettings();
   await loadUserRequests();
@@ -401,6 +406,62 @@ function renderCustomSettings() {
   }
 }
 
+function getSystemTheme() {
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getEffectiveTheme(mode = currentThemeMode) {
+  if (mode === 'light' || mode === 'dark') return mode;
+  return getSystemTheme();
+}
+
+function updateThemeUI() {
+  if (el.uiThemeSelect) {
+    el.uiThemeSelect.value = currentThemeMode;
+  }
+  if (el.btnThemeToggle) {
+    const label = i18n.t('themeToggleTooltip', {}, '테마 전환 (라이트 / 다크)');
+    el.btnThemeToggle.title = label;
+    el.btnThemeToggle.setAttribute('aria-label', label);
+  }
+}
+
+async function applyTheme(mode, persist = true) {
+  const normalized = mode === 'light' || mode === 'dark' ? mode : 'system';
+  currentThemeMode = normalized;
+  if (normalized === 'system') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', normalized);
+  }
+  updateThemeUI();
+  if (persist) {
+    try {
+      await chrome.storage.local.set({ [STORAGE_KEY_UI_THEME]: normalized });
+    } catch {
+      // ignore storage errors
+    }
+  }
+}
+
+async function initTheme() {
+  let saved = 'system';
+  try {
+    const stored = await chrome.storage.local.get([STORAGE_KEY_UI_THEME]);
+    if (stored[STORAGE_KEY_UI_THEME]) {
+      saved = stored[STORAGE_KEY_UI_THEME];
+    }
+  } catch {
+    // ignore storage errors
+  }
+  await applyTheme(saved, false);
+  window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (currentThemeMode === 'system') {
+      updateThemeUI();
+    }
+  });
+}
+
 function populateLanguageSelector() {
   const locales = i18n.getAvailableLocales();
   const detectedMeta = i18n.getDetectedLocaleMeta();
@@ -419,6 +480,7 @@ function populateLanguageSelector() {
 }
 
 function applyTranslations() {
+  updateThemeUI();
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     if (!node.dataset.i18nDefault) {
       node.dataset.i18nDefault = node.textContent || '';
@@ -1630,6 +1692,19 @@ function bindEvents() {
   el.uiLocaleSelect.addEventListener('change', async () => {
     await i18n.setLocale(el.uiLocaleSelect.value);
   });
+
+  if (el.uiThemeSelect) {
+    el.uiThemeSelect.addEventListener('change', async () => {
+      await applyTheme(el.uiThemeSelect.value, true);
+    });
+  }
+
+  if (el.btnThemeToggle) {
+    el.btnThemeToggle.addEventListener('click', async () => {
+      const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+      await applyTheme(next, true);
+    });
+  }
 
   if (el.userRequestInput) {
     el.userRequestInput.addEventListener('input', () => {

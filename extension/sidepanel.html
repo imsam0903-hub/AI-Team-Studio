@@ -14,7 +14,18 @@
         <h1 data-i18n="appName">AI Team Studio</h1>
         <span id="versionBadge" class="version-badge">V1.4.0</span>
       </div>
-      <button id="headerConnBadge" type="button" class="conn-summary-badge" hidden></button>
+      <div class="top-actions">
+        <button id="headerConnBadge" type="button" class="conn-summary-badge" hidden></button>
+        <button id="btnThemeToggle" type="button" class="theme-toggle-btn" aria-label="테마 전환" title="테마 전환">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <nav class="nav-box primary-nav-5" aria-label="Primary Navigation">
@@ -295,6 +306,19 @@
             <select id="uiLocaleSelect" aria-label="UI Language"></select>
           </div>
           <p class="helper-text" data-i18n="languageHelp">선택한 언어로 화면과 AI 기본 응답 언어가 함께 적용됩니다.</p>
+
+          <div class="sub-section-bar">
+            <span class="sub-section-title" data-i18n="themeTitle">화면 테마</span>
+          </div>
+          <div class="row">
+            <label for="uiThemeSelect" data-i18n="uiThemeLabel">테마 모드</label>
+            <select id="uiThemeSelect" aria-label="Theme Mode">
+              <option value="system" data-i18n="themeSystem">시스템 설정</option>
+              <option value="light" data-i18n="themeLight">라이트 모드</option>
+              <option value="dark" data-i18n="themeDark">다크 모드</option>
+            </select>
+          </div>
+          <p class="helper-text" data-i18n="themeHelp">시스템 설정을 선택하면 브라우저(OS)의 다크 모드에 맞춰 자동 전환됩니다.</p>
         </div>
       </section>
     </main>

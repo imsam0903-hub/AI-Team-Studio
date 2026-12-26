@@ -1,9 +1,12 @@
 {
+  "packageName": {
+    "message": "AI Team Studio - Multi-AI Side Panel"
+  },
   "appName": {
     "message": "AI Team Studio"
   },
   "appDescription": {
-    "message": "Side-panel studio for composing and running multi-AI workflows"
+    "message": "Rulează fluxuri de lucru cu ChatGPT, Gemini, Claude și Ollama în panoul lateral al browserului."
   },
   "tabRun": {
     "message": "Rulează"
@@ -565,5 +568,26 @@
   },
   "systemLanguageOption": {
     "message": "Limba sistemului ({lang})"
+  },
+  "themeTitle": {
+    "message": "Aspect"
+  },
+  "uiThemeLabel": {
+    "message": "Mod temă"
+  },
+  "themeSystem": {
+    "message": "Implicit sistem"
+  },
+  "themeLight": {
+    "message": "Luminos"
+  },
+  "themeDark": {
+    "message": "Întunecat"
+  },
+  "themeHelp": {
+    "message": "Urmărește automat modul întunecat al browserului sau sistemului când este pe Implicit sistem."
+  },
+  "themeToggleTooltip": {
+    "message": "Schimbă tema (Luminos / Întunecat)"
   }
 }

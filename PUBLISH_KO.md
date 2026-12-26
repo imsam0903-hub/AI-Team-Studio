@@ -1,27 +1,25 @@
 # AI Team Studio GitHub 및 크롬 웹 스토어 공개 가이드
 
-이 저장소는 AI Team Studio v1.4.0의 공개 소스와 GitHub Pages 문서를 관리합니다.
+이 패키지에는 최신 확장 프로그램(`v1.4.1`) 파일이 `extension/` 폴더에 포함되어 있으며, GitHub Pages용 `docs/`(홈페이지 및 개인정보처리방침)와 오픈소스 필수 문서가 함께 구성되어 있습니다.
 
-## 1. GitHub 소스 관리
-- 공개 소스는 저장소 루트의 `extension/`, `docs/`, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` 등으로 관리합니다.
-- `.gitignore`는 ZIP을 기본 제외하되, 버전이 지정된 공개 ZIP 파일명은 예외 처리합니다.
-- GitHub Actions가 `main` 브랜치의 소스를 기준으로 설치용 ZIP과 전체 공개 소스 ZIP을 생성합니다.
-- 생성된 ZIP과 SHA-256 체크섬은 GitHub Release에 자동 첨부됩니다. ZIP을 로컬 저장소에 수동으로 커밋할 필요가 없습니다.
+## 1. GitHub 저장소 업로드
+1. `AI-Team-Studio-v1.4.1-open-source.zip` 압축을 풉니다.
+2. 폴더 안에 `docs`, `extension`, `.gitignore`, `LICENSE`, `README.md`, `THIRD_PARTY_NOTICES.md`, `PUBLISH_KO.md`가 모두 있는지 확인합니다.
+3. GitHub 저장소(`https://github.com/imsam0903-hub/AI-Team-Studio`)로 이동합니다.
+4. `Add file` -> `Upload files`를 클릭하거나 로컬 Git에서 커밋·푸시합니다.
+   - `.gitignore`에 배포용 ZIP 예외(`!AI-Team-Studio-v*-public.zip`, `!AI-Team-Studio-v*-open-source.zip`)가 반영되어 있어 Release 워크플로우용 ZIP 파일도 정상 추적됩니다.
+5. **Commit changes** 후 릴리즈 태그(`v1.4.1`)를 푸시합니다.
 
-## 2. GitHub Pages 활성화
-1. 저장소 상단 **Settings** -> **Pages**로 이동합니다.
+## 2. GitHub Pages 활성화 (홈페이지 & 개인정보처리방침)
+1. 저장소 상단 **Settings** -> 왼쪽 메뉴 **Pages**로 이동합니다.
 2. **Build and deployment** -> **Source**에서 `Deploy from a branch`를 선택합니다.
 3. **Branch**를 `main`, 폴더를 `/docs`로 선택한 뒤 **Save**를 누릅니다.
-4. 다음 주소에서 공개 페이지를 확인합니다.
-   - 홈페이지: https://imsam0903-hub.github.io/AI-Team-Studio/
-   - 개인정보처리방침: https://imsam0903-hub.github.io/AI-Team-Studio/privacy.html
+4. 1~2분 후 아래 URL이 활성화됩니다:
+   - 홈페이지: `https://imsam0903-hub.github.io/AI-Team-Studio/`
+   - 개인정보처리방침: `https://imsam0903-hub.github.io/AI-Team-Studio/privacy.html`
 
-## 3. Chrome 웹 스토어 제출
-- 홈페이지 URL: https://imsam0903-hub.github.io/AI-Team-Studio/
-- 개인정보처리방침 URL: https://imsam0903-hub.github.io/AI-Team-Studio/privacy.html
-- 웹 스토어 제출 파일: GitHub Release에 첨부되는 `AI-Team-Studio-v1.4.0-public.zip`
-- 공개 소스 파일: GitHub Release에 첨부되는 `AI-Team-Studio-v1.4.0-open-source.zip`
-- 두 ZIP의 확장 프로그램 파일은 저장소의 `extension/`을 기준으로 생성합니다.
-
-## 4. 로컬 개인 설정 보호
-개인 설정 파일은 저장소에 커밋하지 않습니다. 예시 파일인 `extension/config/personal.example.json`만 공개하며 실제 개인 설정은 사용자 PC에 보관합니다.
+## 3. 크롬 웹 스토어 등록 및 패키지 기준
+- **홈페이지 URL**: `https://imsam0903-hub.github.io/AI-Team-Studio/`
+- **개인정보처리방침 URL**: `https://imsam0903-hub.github.io/AI-Team-Studio/privacy.html`
+- **스토어 업로드용 ZIP**: 루트에 바로 `manifest.json`이 포함된 `AI-Team-Studio-v1.4.1-public.zip`을 사용합니다.
+- **권한 동기화 기준**: 일반 배포본(`AI-Team-Studio-v1.4.1-public.zip`)과 공개소스(`AI-Team-Studio-v1.4.1-open-source.zip`)의 `extension/` 폴더는 100% 동일한 `manifest.json`(`sidePanel`, `storage`, `downloads`, `tabs`)을 사용합니다.

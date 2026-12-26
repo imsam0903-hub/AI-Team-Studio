@@ -1,0 +1,2 @@
+f0e957b983f5fb49292246a74e8d924295b41e5e998686d87d83023c2c6e64b3  AI-Team-Studio-v1.4.1-install.zip
+c7b213b4fb89e8d7e0de71c36bbe0b71a0ccf77838b9325506776ff6780f13c2  AI-Team-Studio-v1.4.1-source.zip

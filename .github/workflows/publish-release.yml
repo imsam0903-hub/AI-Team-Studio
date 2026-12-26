@@ -1,130 +1,69 @@
-name: Build and publish AI Team Studio release
+name: Publish verified versioned release
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - "extension/**"
-      - "docs/**"
-      - "README.md"
-      - "PUBLISH_KO.md"
-      - "THIRD_PARTY_NOTICES.md"
-      - ".gitignore"
-      - ".github/workflows/publish-release.yml"
-  workflow_dispatch:
+    tags:
+      - "v*"
 
 permissions:
   contents: write
 
 concurrency:
-  group: ai-team-studio-release
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  build-and-publish:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main commit
+      - name: Check out the immutable release tag
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          fetch-depth: 0
 
-      - name: Validate source and build ZIP packages
-        id: package
+      - name: Validate source, package versions and checksums
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
         shell: bash
         run: |
           set -euo pipefail
+          VERSION="$(node -p 'JSON.parse(require("fs").readFileSync("extension/manifest.json","utf8")).version')"
+          test "v${VERSION}" = "${RELEASE_TAG}"
+          REPO="${GITHUB_REPOSITORY##*/}"
+          ASSET_DIR="release-assets/${VERSION}"
+          INSTALL="${REPO}-v${VERSION}-install.zip"
+          SOURCE="${REPO}-v${VERSION}-source.zip"
+          cd "${ASSET_DIR}"
+          test -f "${INSTALL}" && test -f "${SOURCE}" && test -f SHA256SUMS.txt
+          sha256sum --strict -c SHA256SUMS.txt
+          python3 - "${VERSION}" "${INSTALL}" "${SOURCE}" <<'PY'
+          import json, sys, zipfile
+          version, install, source = sys.argv[1:]
+          for path, is_install in ((install, True), (source, False)):
+              with zipfile.ZipFile(path) as z:
+                  assert z.testzip() is None, path
+                  manifests = [n for n in z.namelist() if n.rsplit("/", 1)[-1] == "manifest.json"]
+                  assert len(manifests) == 1, (path, manifests)
+                  assert not is_install or manifests == ["manifest.json"], path
+                  assert json.loads(z.read(manifests[0]))["version"] == version, path
+          PY
 
-          VERSION="$(node -e 'const fs=require("fs"); const m=JSON.parse(fs.readFileSync("extension/manifest.json","utf8")); process.stdout.write(m.version)')"
-          RELEASE_TAG="v${VERSION}"
-
-          if [[ "${VERSION}" != "1.4.0" ]]; then
-            echo "Unexpected manifest version: ${VERSION}" >&2
-            exit 1
-          fi
-
-          test -f "LICENSE"
-          test -f "README.md"
-          test -f "PUBLISH_KO.md"
-          test -f "THIRD_PARTY_NOTICES.md"
-          test -f "docs/privacy.html"
-          test -f "extension/manifest.json"
-
-          mkdir -p dist
-          PUBLIC_ZIP="AI-Team-Studio-v${VERSION}-public.zip"
-          SOURCE_ZIP="AI-Team-Studio-v${VERSION}-open-source.zip"
-          SOURCE_ROOT="AI-Team-Studio-v${VERSION}-open-source"
-
-          # Store package: manifest.json is at the ZIP root.
-          (cd extension && zip -qr "../dist/${PUBLIC_ZIP}" .)
-
-          # Open-source package: full repository source under one versioned directory.
-          mkdir -p "dist/${SOURCE_ROOT}"
-          cp -a .gitignore LICENSE PUBLISH_KO.md README.md THIRD_PARTY_NOTICES.md docs extension "dist/${SOURCE_ROOT}/"
-          (cd dist && zip -qr "${SOURCE_ZIP}" "${SOURCE_ROOT}")
-
-          unzip -t "dist/${PUBLIC_ZIP}" >/dev/null
-          unzip -t "dist/${SOURCE_ZIP}" >/dev/null
-
-          # Confirm the store ZIP has manifest.json at its root.
-          unzip -Z1 "dist/${PUBLIC_ZIP}" | grep -qx "manifest.json"
-
-          # Confirm both packages carry the same extension manifest version.
-          PUBLIC_VERSION="$(unzip -p "dist/${PUBLIC_ZIP}" manifest.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).version))')"
-          SOURCE_VERSION="$(unzip -p "dist/${SOURCE_ZIP}" "${SOURCE_ROOT}/extension/manifest.json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).version))')"
-          test "${PUBLIC_VERSION}" = "${VERSION}"
-          test "${SOURCE_VERSION}" = "${VERSION}"
-
-          (
-            cd dist
-            sha256sum "${PUBLIC_ZIP}" "${SOURCE_ZIP}" > SHA256SUMS.txt
-          )
-
-          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
-          echo "tag=${RELEASE_TAG}" >> "${GITHUB_OUTPUT}"
-          echo "public_zip=${PUBLIC_ZIP}" >> "${GITHUB_OUTPUT}"
-          echo "source_zip=${SOURCE_ZIP}" >> "${GITHUB_OUTPUT}"
-
-      - name: Move version tag to this verified main commit
+      - name: Publish a new release without replacing existing assets
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.package.outputs.tag }}
+          RELEASE_TAG: ${{ github.ref_name }}
         shell: bash
         run: |
           set -euo pipefail
-          REF="repos/${GITHUB_REPOSITORY}/git/refs/tags/${RELEASE_TAG}"
-
-          if gh api "${REF}" >/dev/null 2>&1; then
-            gh api --method PATCH "${REF}" -f sha="${GITHUB_SHA}" -F force=true >/dev/null
-          else
-            gh api --method POST "repos/${GITHUB_REPOSITORY}/git/refs" \
-              -f ref="refs/tags/${RELEASE_TAG}" \
-              -f sha="${GITHUB_SHA}" >/dev/null
-          fi
-
-      - name: Create or update GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.package.outputs.tag }}
-          PUBLIC_ZIP: ${{ steps.package.outputs.public_zip }}
-          SOURCE_ZIP: ${{ steps.package.outputs.source_zip }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          ASSETS=(
-            "dist/${PUBLIC_ZIP}"
-            "dist/${SOURCE_ZIP}"
-            "dist/SHA256SUMS.txt"
-          )
-
+          VERSION="${RELEASE_TAG#v}"
+          REPO="${GITHUB_REPOSITORY##*/}"
+          ASSET_DIR="release-assets/${VERSION}"
+          INSTALL="${ASSET_DIR}/${REPO}-v${VERSION}-install.zip"
+          SOURCE="${ASSET_DIR}/${REPO}-v${VERSION}-source.zip"
+          CHECKSUMS="${ASSET_DIR}/SHA256SUMS.txt"
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            gh release upload "${RELEASE_TAG}" "${ASSETS[@]}" --clobber
-            gh release edit "${RELEASE_TAG}" --title "AI Team Studio ${RELEASE_TAG}" --notes "AI Team Studio ${RELEASE_TAG} verified source and distribution packages."
-          else
-            gh release create "${RELEASE_TAG}" "${ASSETS[@]}" \
-              --title "AI Team Studio ${RELEASE_TAG}" \
-              --notes "AI Team Studio ${RELEASE_TAG} verified source and distribution packages." \
-              --target "${GITHUB_SHA}"
+            echo "Release already exists; leaving all assets and tag untouched."
+            exit 0
           fi
+          gh release create "${RELEASE_TAG}" "${INSTALL}" "${SOURCE}" "${CHECKSUMS}" \
+            --verify-tag --title "${REPO} ${RELEASE_TAG}" --generate-notes

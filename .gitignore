@@ -21,7 +21,6 @@ build/
 *.zip
 !AI-Team-Studio-v*-public.zip
 !AI-Team-Studio-v*-open-source.zip
-
 # Personal local settings (never commit)
 extension/config/personal.json
 config/personal.json
